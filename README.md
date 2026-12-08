@@ -9,7 +9,9 @@ This repo holds only the website: the app's features, screenshots (`screens/`), 
 - Size: 600 px wide JPEG.
 - Retake them when the app's look changes noticeably.
 
-Each version's APK is attached to a [GitHub Release](https://github.com/leumanuel12/luto2-releases/releases) as **`luto2.apk`**. The page's button links to `releases/latest/download/luto2.apk`, which GitHub redirects to the newest release. Version details come from `releases.json` in this repo, so the page makes no GitHub API calls and has no rate limit.
+Each version's APK is attached to a [GitHub Release](https://github.com/leumanuel12/luto2-releases/releases) as **`luto2.apk`**. The page's button links to `releases/latest/download/luto2.apk`, which GitHub redirects to the newest release. Version details come from `releases.json` in this repo, not the GitHub API.
+
+The hero's "downloads so far" count is the one GitHub API call. `app.js` adds up the `download_count` of every release's `luto2.apk`, so keep that exact file name. GitHub allows 60 unauthenticated calls an hour per visitor's IP, and the page keeps the total for 10 minutes in `sessionStorage`. If the call fails or the total is 0, the line stays hidden. The security policy allows `connect-src https://api.github.com` for this.
 
 ## Publishing a version
 
