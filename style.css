@@ -83,11 +83,12 @@ a {
 }
 
 .tagline {
-  margin: 0.35rem 0 0;
+  /* The official tagline, styled like the app's launch screen. */
+  margin: 0.5rem 0 0;
   color: #FFFFFF;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  font-size: 0.8rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.4;
 }
 
 main {
