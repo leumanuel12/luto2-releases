@@ -83,4 +83,70 @@ async function loadReleases() {
   }
 }
 
+// Sums the download counts of every release's luto2.apk from the GitHub API and
+// shows the total in the hero. GitHub allows 60 unauthenticated calls an hour per
+// visitor, and the total is kept for 10 minutes in sessionStorage. If the call
+// fails, the line stays hidden.
+const downloadsEl = document.getElementById('hero-downloads');
+const downloadsCacheKey = 'luto2-downloads';
+const downloadsCacheMs = 10 * 60 * 1000;
+
+function readCachedDownloads() {
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(downloadsCacheKey));
+    if (cached && Date.now() - cached.at < downloadsCacheMs) {
+      return cached.total;
+    }
+  } catch {
+    // Storage blocked or malformed: fetch again.
+  }
+  return undefined;
+}
+
+function cacheDownloads(total) {
+  try {
+    sessionStorage.setItem(downloadsCacheKey, JSON.stringify({ total, at: Date.now() }));
+  } catch {
+    // Storage blocked: nothing to keep.
+  }
+}
+
+async function fetchDownloadTotal() {
+  const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, {
+    headers: { Accept: 'application/vnd.github+json' },
+  });
+  if (!response.ok) {
+    throw new Error(`GitHub API answered ${response.status}`);
+  }
+  const releases = await response.json();
+  let total = 0;
+  for (const release of releases) {
+    for (const asset of release.assets) {
+      if (asset.name === 'luto2.apk') {
+        total += asset.download_count;
+      }
+    }
+  }
+  return total;
+}
+
+async function loadDownloads() {
+  try {
+    let total = readCachedDownloads();
+    if (total === undefined) {
+      total = await fetchDownloadTotal();
+      cacheDownloads(total);
+    }
+    if (total < 1) {
+      return;
+    }
+    document.getElementById('download-count').textContent = total.toLocaleString();
+    document.getElementById('download-label').textContent = total === 1 ? 'download' : 'downloads';
+    downloadsEl.hidden = false;
+  } catch (error) {
+    console.error('Could not load the download count:', error);
+  }
+}
+
 loadReleases();
+loadDownloads();
