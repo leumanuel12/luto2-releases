@@ -1,0 +1,10 @@
+[
+  {
+    "version": "1.0.0",
+    "tag": "v1.0.0",
+    "date": "2026-12-09",
+    "sizeBytes": 113814633,
+    "notes": "First public test release.\nFrom this version on, smaller updates arrive automatically when you close and reopen the app.",
+    "sha256": "0e8867ff68c70e67ab45e0094d24de6f6ffe72f2a473c1a6aef94f35c2b22ca5"
+  }
+]

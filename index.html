@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <!-- Only this page's own files, including releases.json. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#B02010">
+  <meta name="description" content="Download the latest Luto2 app for Android.">
+  <title>Download Luto2 for Android</title>
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="preload" href="fonts/Manrope_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Manrope_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="brandbar">
+    <div class="brandbar-inner">
+      <img src="images/logo-white.png" alt="Luto2" width="118" height="44">
+      <p class="tagline">LUTO2 TA BAI!</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="latest-title">
+      <h1 id="latest-title">Get Luto2 for Android</h1>
+      <p class="lead">Share and save home-cooked recipes.</p>
+
+      <div class="latest">
+        <div id="latest" class="latest" aria-live="polite"></div>
+        <!-- GitHub redirects this to the newest release's luto2.apk, so the button works even without JavaScript. -->
+        <a class="download" href="https://github.com/leumanuel12/luto2-releases/releases/latest/download/luto2.apk">Download APK</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="install-title">
+      <h2 id="install-title">How to install</h2>
+      <ol class="steps">
+        <li>Tap <strong>Download APK</strong> on your Android phone.</li>
+        <li>Open the downloaded file. If Android asks, allow your browser to <strong>install unknown apps</strong>.</li>
+        <li>Tap <strong>Install</strong>. Installing over an older Luto2 keeps your account and recipes.</li>
+      </ol>
+      <p class="muted">Once installed, smaller updates arrive automatically. Close and reopen the app to get them. You only need to download here again when a release says so.</p>
+      <p class="muted">Luto2 isn't available for iPhone yet.</p>
+    </section>
+
+    <section class="card" aria-labelledby="history-title" id="history" hidden>
+      <h2 id="history-title">Earlier versions</h2>
+      <div id="older"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Luto2 is distributed here while it is in testing. Only download it from this page.</p>
+  </footer>
+</body>
+</html>

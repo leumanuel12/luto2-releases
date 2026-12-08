@@ -1,0 +1,26 @@
+# Luto2 releases
+
+Download page for the Luto2 Android app: https://leumanuel12.github.io/luto2-releases/
+
+This repo holds only the download page. Each version's APK is attached to a [GitHub Release](https://github.com/leumanuel12/luto2-releases/releases) as **`luto2.apk`**. The page's button links to `releases/latest/download/luto2.apk`, which GitHub redirects to the newest release. Version details come from `releases.json` in this repo, so the page makes no GitHub API calls and has no rate limit.
+
+## Publishing a version
+
+1. Build the APK with EAS (`production` profile).
+2. Create a release here:
+   - **Tag:** `v<version>`, e.g. `v1.0.0`. If the same version is rebuilt, use `v1.0.0-build2`.
+   - **Title:** `Luto2 <version>`.
+   - **Notes:** plain text describing what changed for users.
+   - **File:** attach the APK renamed to exactly `luto2.apk`.
+3. Don't mark it as a pre-release: `latest` skips those.
+4. Add the version at the **top** of `releases.json`, with these fields:
+   - `version`, `tag`, `date` (YYYY-MM-DD)
+   - `sizeBytes`
+   - `notes`
+   - `sha256` (on Windows: `Get-FileHash luto2.apk`)
+
+   Then commit and push.
+
+Smaller changes reach installed apps as over-the-air updates and need no new release here.
+
+The font is Manrope, under the SIL Open Font License (`fonts/OFL.txt`).

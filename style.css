@@ -1,0 +1,209 @@
+/* Luto2 download page. Colours and type follow the app's visual system. */
+@font-face { font-family: Manrope; font-weight: 400; font-display: swap; src: url("fonts/Manrope_400Regular.ttf") format("truetype"); }
+@font-face { font-family: Manrope; font-weight: 600; font-display: swap; src: url("fonts/Manrope_600SemiBold.ttf") format("truetype"); }
+@font-face { font-family: Manrope; font-weight: 800; font-display: swap; src: url("fonts/Manrope_800ExtraBold.ttf") format("truetype"); }
+
+:root {
+  color-scheme: light dark;
+
+  /* Raw palette (app theme). */
+  --red: #B02010;
+  --yellow: #F7EEAB;
+  --bg-light: #FFFFFF;
+  --bg-dark: #1F1F1F;
+  --surface-light: #F4F2EF;
+  --surface-dark: #2A2A2A;
+  --text-light: #1F1F1F;
+  --text-dark: #F5F3F0;
+  --muted-light: #5F5B58;
+  --muted-dark: #C5C1BC;
+  --teal-light: #2F7D78;
+  --teal-dark: #66B8AE;
+
+  /* Tokens that follow the colour scheme. */
+  --bg: light-dark(var(--bg-light), var(--bg-dark));
+  --surface: light-dark(var(--surface-light), var(--surface-dark));
+  --text: light-dark(var(--text-light), var(--text-dark));
+  --muted: light-dark(var(--muted-light), var(--muted-dark));
+  --link: light-dark(var(--teal-light), var(--teal-dark));
+
+  --radius-control: 10px;
+  --radius-block: 16px;
+
+  accent-color: var(--red);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Manrope, system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+a {
+  color: var(--link);
+}
+
+/* Flush red header with rounded bottom corners, like the app's Home header. */
+.brandbar {
+  background: var(--red);
+  border-radius: 0 0 var(--radius-block) var(--radius-block);
+}
+
+.brandbar-inner {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+
+.brandbar img {
+  display: block;
+}
+
+.tagline {
+  margin: 0.35rem 0 0;
+  color: #FFFFFF;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-block);
+  padding: 1.5rem;
+}
+
+.lead {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.latest {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Yellow button with a dark label, like the app's account buttons. */
+.download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-control);
+  background: var(--yellow);
+  color: #1F1F1F;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
+  justify-self: start;
+}
+
+.download:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--red);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+}
+
+/* Release notes are shown as plain text with their line breaks kept. */
+.notes {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.checksum {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.steps {
+  padding-left: 1.25rem;
+  margin: 0 0 1rem;
+}
+
+.steps li + li {
+  margin-top: 0.5rem;
+}
+
+details {
+  border-top: 1px solid light-dark(#DDD8D2, #3A3A3A);
+  padding: 0.75rem 0;
+}
+
+details:last-child {
+  padding-bottom: 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+details > :not(summary) {
+  margin-top: 0.5rem;
+}
+
+.footer {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
