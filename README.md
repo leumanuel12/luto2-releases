@@ -2,7 +2,12 @@
 
 Download page for the Luto2 Android app: https://leumanuel12.github.io/luto2-releases/
 
-This repo holds only the download page. Each version's APK is attached to a [GitHub Release](https://github.com/leumanuel12/luto2-releases/releases) as **`luto2.apk`**. The page's button links to `releases/latest/download/luto2.apk`, which GitHub redirects to the newest release. Version details come from `releases.json` in this repo, so the page makes no GitHub API calls and has no rate limit.
+This repo holds only the website: the app's features, screenshots (`screens/`), install steps, FAQ and the download.
+
+**Screenshots:**
+- Taken on the Android emulator, in dark mode, using the dev-only demo kitchen. They show starter recipes only, never real users' data.
+- Size: 600 px wide JPEG.
+- Retake them when the app's look changes noticeably. Each version's APK is attached to a [GitHub Release](https://github.com/leumanuel12/luto2-releases/releases) as **`luto2.apk`**. The page's button links to `releases/latest/download/luto2.apk`, which GitHub redirects to the newest release. Version details come from `releases.json` in this repo, so the page makes no GitHub API calls and has no rate limit.
 
 ## Publishing a version
 

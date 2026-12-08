@@ -1,8 +1,9 @@
-// Shows version details from releases.json (newest first). The download button
-// itself is a fixed link in index.html, so it works even if this file fails.
+// Shows version details from releases.json (newest first). The download buttons
+// are fixed links in index.html, so they work even if this file fails.
 
 const repo = 'leumanuel12/luto2-releases';
 
+const heroMetaEl = document.getElementById('hero-meta');
 const latestEl = document.getElementById('latest');
 const historyEl = document.getElementById('history');
 const olderEl = document.getElementById('older');
@@ -57,7 +58,9 @@ async function loadReleases() {
     }
 
     const [latest, ...older] = releases;
-    const heading = make('h2', undefined, `Version ${latest.version}`);
+    heroMetaEl.textContent = `Free · Android · Version ${latest.version} · ${formatSize(latest.sizeBytes)}`;
+
+    const heading = make('h3', undefined, `Version ${latest.version}`);
     heading.append(make('span', 'badge', 'Latest'));
     latestEl.append(heading);
     renderDetails(latest, latestEl);
@@ -75,7 +78,7 @@ async function loadReleases() {
     }
     historyEl.hidden = older.length === 0;
   } catch (error) {
-    // The download button still works; only the details are missing.
+    // The download buttons still work; only the details are missing.
     console.error('Could not load releases.json:', error);
   }
 }
