@@ -141,7 +141,7 @@ async function loadDownloads() {
       return;
     }
     document.getElementById('download-count').textContent = total.toLocaleString();
-    document.getElementById('download-label').textContent = total === 1 ? 'App Download' : 'App Downloads';
+    document.getElementById('download-label').textContent = total === 1 ? 'Total App Download' : 'Total App Downloads';
     downloadsEl.hidden = false;
   } catch (error) {
     console.error('Could not load the download count:', error);

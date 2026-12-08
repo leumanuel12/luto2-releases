@@ -324,21 +324,21 @@ a {
   margin: 0;
 }
 
+/* The back phone sits higher and to the right; the front one drops well below it. */
 .phone-front {
-  top: 2rem;
+  top: 5.75rem;
   left: calc(50% - 11rem);
   z-index: 1;
 }
 
 .phone-back {
   top: 0;
-  left: calc(50% - 3rem);
-  opacity: 0.9;
+  left: calc(50% - 2.5rem);
 }
 
 @media (width >= 56rem) {
   .hero-phones {
-    height: 34rem;
+    height: 36rem;
   }
 
   .hero-phones .phone {
@@ -346,7 +346,12 @@ a {
   }
 
   .phone-front {
+    top: 6.5rem;
     left: calc(50% - 13rem);
+  }
+
+  .phone-back {
+    left: calc(50% - 3.25rem);
   }
 }
 
