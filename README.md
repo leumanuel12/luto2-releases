@@ -11,7 +11,9 @@ This repo holds only the website: the app's features, screenshots (`screens/`), 
 
 Each version's APK is attached to a [GitHub Release](https://github.com/leumanuel12/luto2-releases/releases) as **`luto2.apk`**. The page's button links to `releases/latest/download/luto2.apk`, which GitHub redirects to the newest release. Version details come from `releases.json` in this repo, not the GitHub API.
 
-The hero's "Total Downloads" count is the one GitHub API call. `app.js` adds up the `download_count` of every release's `luto2.apk`, so keep that exact file name. GitHub allows 60 unauthenticated calls an hour per visitor's IP, and the page keeps the total for 10 minutes in `sessionStorage`. If the call fails or the total is 0, the line stays hidden. The security policy allows `connect-src https://api.github.com` for this.
+The hero's "Total Downloads" count comes from `downloads.json`, which this site never commits. The **Publish site** workflow (`.github/workflows/pages.yml`) builds it by adding up the `download_count` of every release's `luto2.apk`, so keep that exact file name. It then publishes the site to GitHub Pages. The workflow runs on every push to `main`, when a release is published, and hourly. Visitors never call the GitHub API, so its per-IP rate limit doesn't affect them. A note under the count says it can be up to an hour behind. If the file is missing (for example in a local preview) or the total is 0, the line stays hidden.
+
+**Pages source:** Settings → Pages → Source must be **GitHub Actions**. GitHub pauses scheduled workflows in a repo with no activity for 60 days. If the count stops moving, re-enable the workflow under Actions, or run it by hand with **Run workflow**.
 
 ## Publishing a version
 

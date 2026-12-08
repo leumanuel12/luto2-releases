@@ -268,17 +268,27 @@ a {
 
 /* Total APK downloads, filled in from the GitHub API by app.js. */
 .hero-downloads {
+  margin: 0 0 0.75rem;
+  animation: downloads-in 0.4s ease-out;
+}
+
+.hero-downloads-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin: 0 0 0.75rem;
+  margin: 0;
   padding: 0.4rem 0.9rem;
   border-radius: 999px;
   background: rgb(255 255 255 / 0.12);
   border: 1px solid rgb(255 255 255 / 0.22);
   font-size: 0.95rem;
   color: #FFFFFF;
-  animation: downloads-in 0.4s ease-out;
+}
+
+.hero-downloads-note {
+  margin: 0.35rem 0 0 0.25rem;
+  font-size: 0.75rem;
+  color: rgb(255 255 255 / 0.7);
 }
 
 .hero-downloads[hidden] {
