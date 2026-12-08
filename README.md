@@ -7,7 +7,9 @@ This repo holds only the website: the app's features, screenshots (`screens/`), 
 **Screenshots:**
 - Taken on the Android emulator, in dark mode, using the dev-only demo kitchen. They show starter recipes only, never real users' data.
 - Size: 600 px wide JPEG.
-- Retake them when the app's look changes noticeably. Each version's APK is attached to a [GitHub Release](https://github.com/leumanuel12/luto2-releases/releases) as **`luto2.apk`**. The page's button links to `releases/latest/download/luto2.apk`, which GitHub redirects to the newest release. Version details come from `releases.json` in this repo, so the page makes no GitHub API calls and has no rate limit.
+- Retake them when the app's look changes noticeably.
+
+Each version's APK is attached to a [GitHub Release](https://github.com/leumanuel12/luto2-releases/releases) as **`luto2.apk`**. The page's button links to `releases/latest/download/luto2.apk`, which GitHub redirects to the newest release. Version details come from `releases.json` in this repo, so the page makes no GitHub API calls and has no rate limit.
 
 ## Publishing a version
 
@@ -29,3 +31,5 @@ This repo holds only the website: the app's features, screenshots (`screens/`), 
 Smaller changes reach installed apps as over-the-air updates and need no new release here.
 
 The font is Manrope, under the SIL Open Font License (`fonts/OFL.txt`).
+
+The scroll and entry animations use GSAP 3.15.1 with ScrollTrigger, copied into `vendor/` from the npm package. The site's security policy only loads scripts from its own domain, so there is no CDN. GSAP is free to use under its "Standard 'no charge' license". The animations are skipped for visitors who ask for reduced motion.

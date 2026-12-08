@@ -18,7 +18,12 @@
   <link rel="preload" href="fonts/Manrope_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/Manrope_800ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <!-- GSAP 3.15.1 and ScrollTrigger, served from this site (see vendor/). -->
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
   <script type="module" src="app.js"></script>
+  <script type="module" src="gallery.js"></script>
+  <script type="module" src="animations.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -144,21 +149,31 @@
 
     <!-- Gallery -->
     <section class="section" id="screens" aria-labelledby="screens-title">
-      <div class="container">
-        <p class="eyebrow eyebrow-teal">Take a look</p>
-        <h2 id="screens-title" class="section-title">Screens from the app</h2>
-        <p class="section-lead">Screenshots from Luto2 on Android, in dark mode. The app also has a light theme.</p>
+      <div class="container section-head">
+        <div>
+          <p class="eyebrow eyebrow-teal">Take a look</p>
+          <h2 id="screens-title" class="section-title">Screens from the app</h2>
+          <p class="section-lead">Screenshots from Luto2 on Android, in dark mode. The app also has a light theme. Drag or use the arrows to see more.</p>
+        </div>
+        <div class="gallery-arrows">
+          <button type="button" class="arrow" id="gallery-prev" aria-controls="gallery" aria-label="Previous screenshots">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="arrow" id="gallery-next" aria-controls="gallery" aria-label="Next screenshots">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
-      <ul class="gallery" tabindex="0" aria-label="App screenshots, scroll sideways for more">
-        <li><figure class="phone"><img src="screens/login.jpg" alt="Login screen with the Luto2 logo and an option to use the app offline" width="600" height="1333" loading="lazy"></figure><span>Sign in or go offline</span></li>
-        <li><figure class="phone"><img src="screens/home.jpg" alt="Home screen with the tagline and community recipes" width="600" height="1333" loading="lazy"></figure><span>Home</span></li>
-        <li><figure class="phone"><img src="screens/menu.jpg" alt="The flame menu opened, showing Home, Search, New Recipe, Saved and Profile" width="600" height="1333" loading="lazy"></figure><span>Flame menu</span></li>
-        <li><figure class="phone"><img src="screens/recipe.jpg" alt="Recipe page for Sinangag with ingredients and a Save recipe button" width="600" height="1333" loading="lazy"></figure><span>Recipe page</span></li>
-        <li><figure class="phone"><img src="screens/grid.jpg" alt="Community recipes in a two-column grid" width="600" height="1333" loading="lazy"></figure><span>Grid view</span></li>
-        <li><figure class="phone"><img src="screens/search.jpg" alt="Search results for adobo" width="600" height="1333" loading="lazy"></figure><span>Search</span></li>
-        <li><figure class="phone"><img src="screens/ingredients.jpg" alt="Start Cooking ingredient checklist" width="600" height="1333" loading="lazy"></figure><span>Prepare ingredients</span></li>
-        <li><figure class="phone"><img src="screens/cook.jpg" alt="Start Cooking timer and steps" width="600" height="1333" loading="lazy"></figure><span>Cook with a timer</span></li>
-        <li><figure class="phone"><img src="screens/allergens.jpg" alt="Allergen auto-detect on the New Recipe form" width="600" height="1333" loading="lazy"></figure><span>Allergen auto-detect</span></li>
+      <ul class="gallery" id="gallery" tabindex="0" aria-label="App screenshots, scroll sideways for more">
+        <li><figure class="phone"><img src="screens/login.jpg" alt="Login screen with the Luto2 logo and an option to use the app offline" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Sign in or go offline</span></li>
+        <li><figure class="phone"><img src="screens/home.jpg" alt="Home screen with the tagline and community recipes" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Home</span></li>
+        <li><figure class="phone"><img src="screens/menu.jpg" alt="The flame menu opened, showing Home, Search, New Recipe, Saved and Profile" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Flame menu</span></li>
+        <li><figure class="phone"><img src="screens/recipe.jpg" alt="Recipe page for Sinangag with ingredients and a Save recipe button" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Recipe page</span></li>
+        <li><figure class="phone"><img src="screens/grid.jpg" alt="Community recipes in a two-column grid" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Grid view</span></li>
+        <li><figure class="phone"><img src="screens/search.jpg" alt="Search results for adobo" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Search</span></li>
+        <li><figure class="phone"><img src="screens/ingredients.jpg" alt="Start Cooking ingredient checklist" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Prepare ingredients</span></li>
+        <li><figure class="phone"><img src="screens/cook.jpg" alt="Start Cooking timer and steps" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Cook with a timer</span></li>
+        <li><figure class="phone"><img src="screens/allergens.jpg" alt="Allergen auto-detect on the New Recipe form" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Allergen auto-detect</span></li>
       </ul>
     </section>
 
@@ -220,14 +235,30 @@
         </details>
       </div>
     </section>
+
+    <!-- Support the developer: same message as the app's Settings block. -->
+    <section class="section support-section" id="support" aria-labelledby="support-title">
+      <div class="container narrow">
+        <div class="support-card">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="support-icon"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+          <h2 id="support-title">Support the Developer</h2>
+          <p>Enjoying the app? If you’d like to send a voluntary tip to support ongoing development, email <a href="mailto:luto2admin@gmail.com">luto2admin@gmail.com</a> and I’ll share the available payment options.</p>
+          <p class="support-note">Tips are completely optional and don’t unlock extra features. Every tip helps keep Luto2’s servers running for everyone.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <img src="images/logo-white.png" alt="Luto2" width="80" height="30">
-      <p>Where foodies share what’s cooking!</p>
-      <p>Questions or feedback: <a href="mailto:luto2admin@gmail.com">luto2admin@gmail.com</a></p>
-      <p class="fine">Luto2 is in testing. Only download it from this page.</p>
+      <div class="footer-brand">
+        <img src="images/logo-white.png" alt="Luto2" width="80" height="30">
+        <p>Where foodies share what’s cooking!</p>
+      </div>
+      <div class="footer-info">
+        <p>Questions or feedback: <a href="mailto:luto2admin@gmail.com">luto2admin@gmail.com</a></p>
+        <p class="fine">Luto2 is in testing. Only download it from this page.</p>
+      </div>
     </div>
   </footer>
 </body>
