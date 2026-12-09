@@ -24,6 +24,7 @@
   <script type="module" src="app.js"></script>
   <script type="module" src="gallery.js"></script>
   <script type="module" src="lightbox.js"></script>
+  <script type="module" src="to-top.js"></script>
   <script type="module" src="animations.js"></script>
 </head>
 <body>
@@ -269,6 +270,10 @@
       </div>
     </div>
   </footer>
+
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
 
   <dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
     <button type="button" class="lightbox-close" aria-label="Close" autofocus>
