@@ -23,6 +23,7 @@
   <script src="vendor/ScrollTrigger.min.js" defer></script>
   <script type="module" src="app.js"></script>
   <script type="module" src="gallery.js"></script>
+  <script type="module" src="lightbox.js"></script>
   <script type="module" src="animations.js"></script>
 </head>
 <body>
@@ -121,7 +122,7 @@
         </div>
         <div class="spotlight-phones">
           <figure class="phone"><img src="screens/ingredients.jpg" alt="Start Cooking: the ingredient checklist for Tomato and Egg Stir-Fry with two of eight items checked" width="600" height="1333" loading="lazy"></figure>
-          <figure class="phone"><img src="screens/cook.jpg" alt="Start Cooking: a 15-minute timer above the steps for Tomato and Egg Stir-Fry" width="600" height="1333" loading="lazy"></figure>
+          <figure class="phone"><img src="screens/cook.jpg" alt="Start Cooking: the timer counting down above the steps for Tomato and Egg Stir-Fry, with step 1 checked off" width="600" height="1333" loading="lazy"></figure>
         </div>
       </div>
     </section>
@@ -175,7 +176,7 @@
         <li><figure class="phone"><img src="screens/login.jpg" alt="Login screen with the Luto2 logo and an option to use the app offline" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Sign in or go offline</span></li>
         <li><figure class="phone"><img src="screens/home.jpg" alt="Home screen with the tagline and community recipes" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Home</span></li>
         <li><figure class="phone"><img src="screens/menu.jpg" alt="The flame menu opened, showing Home, Search, New Recipe, Saved and Profile" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Flame menu</span></li>
-        <li><figure class="phone"><img src="screens/recipe.jpg" alt="Recipe page for Sinigang na Baboy with an edge-to-edge dish photo under the red header and a Save recipe button" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Recipe page</span></li>
+        <li><figure class="phone"><img src="screens/recipe.jpg" alt="Recipe page for Sinigang na Baboy with an edge-to-edge dish photo under the red header and a Start Cooking button" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Recipe page</span></li>
         <li><figure class="phone"><img src="screens/grid.jpg" alt="Community recipes with dish photos in a two-column grid" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Grid view</span></li>
         <li><figure class="phone"><img src="screens/search.jpg" alt="Search results for egg" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Search</span></li>
         <li><figure class="phone"><img src="screens/ingredients.jpg" alt="Start Cooking ingredient checklist for Tomato and Egg Stir-Fry" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Prepare ingredients</span></li>
@@ -268,5 +269,12 @@
       </div>
     </div>
   </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+    <button type="button" class="lightbox-close" aria-label="Close" autofocus>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+    <figure class="phone"><img src="" alt="" width="600" height="1333"></figure>
+  </dialog>
 </body>
 </html>

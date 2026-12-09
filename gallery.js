@@ -51,7 +51,6 @@ gallery.addEventListener('pointerdown', (event) => {
   moved = false;
   dragStartX = event.clientX;
   dragStartScroll = gallery.scrollLeft;
-  gallery.setPointerCapture(event.pointerId);
 });
 
 gallery.addEventListener('pointermove', (event) => {
@@ -59,9 +58,12 @@ gallery.addEventListener('pointermove', (event) => {
     return;
   }
   const distance = event.clientX - dragStartX;
-  if (Math.abs(distance) > 4) {
+  // Capture the pointer only once it is a real drag: capturing on pointerdown
+  // would send every click to the strip instead of the screenshot (lightbox).
+  if (!moved && Math.abs(distance) > 4) {
     moved = true;
     gallery.classList.add('is-dragging');
+    gallery.setPointerCapture(event.pointerId);
   }
   gallery.scrollLeft = dragStartScroll - distance;
 });
