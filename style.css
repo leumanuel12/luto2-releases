@@ -992,3 +992,71 @@ details p {
   font-size: 0.8rem;
   color: #A6A19B;
 }
+
+.footer-legal a {
+  color: #E8E4DF;
+}
+
+.footer-legal a[aria-current="page"] {
+  color: var(--teal-dark);
+  text-decoration: none;
+}
+
+/* ---------- Legal pages (terms.html, privacy.html) ---------- */
+
+.legal h1 {
+  margin-bottom: 0.25rem;
+}
+
+.legal h2 {
+  font-size: 1.25rem;
+  margin: 2.25rem 0 0.5rem;
+}
+
+.legal p {
+  margin: 0 0 1rem;
+}
+
+.legal a {
+  color: var(--teal);
+}
+
+.legal-updated {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.legal-intro {
+  font-size: 1.1rem;
+}
+
+.legal-app-note {
+  color: var(--muted);
+}
+
+.legal-toc {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.legal-toc h2 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.legal-toc ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  columns: 2 14rem;
+  column-gap: 2rem;
+}
+
+.legal-toc li {
+  break-inside: avoid;
+}
+
+.legal-contact {
+  font-weight: 600;
+}

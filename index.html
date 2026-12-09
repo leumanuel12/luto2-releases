@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#B02010">
-  <meta name="description" content="Luto2 is a recipe app for home cooks: keep your recipes, cook step by step, and share and talk about what's cooking. Download it for Android.">
+  <meta name="description" content="Luto2 is a recipe app for home cooks: keep your recipes, cook step by step, share them, and comment, mention and follow other cooks. Download it for Android.">
   <meta property="og:title" content="Luto2 — Where foodies share what's cooking!">
   <meta property="og:description" content="Keep your recipes, cook step by step, and share the ones you're proud of. Free for Android.">
   <meta property="og:image" content="https://leumanuel12.github.io/luto2-releases/images/icon.png">
@@ -87,7 +87,7 @@
           <li class="feature">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="feature-icon"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
             <h3>Cook along</h3>
-            <p>Start Cooking walks you through it: check off ingredients, tick off the steps in order and run the timer.</p>
+            <p>Start Cooking walks you through it: check off ingredients, tick off the steps in order and run the timer. Signed-in cooks only.</p>
           </li>
           <li class="feature">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="feature-icon"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
@@ -97,17 +97,17 @@
           <li class="feature">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="feature-icon"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
             <h3>Save and follow</h3>
-            <p>Double-tap to save the recipes you love, and follow the cooks whose dishes you enjoy.</p>
+            <p>Double-tap to save the recipes you love, and follow the cooks whose dishes you enjoy. Every cook has a profile with their recipes and an About Me.</p>
           </li>
           <li class="feature">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="feature-icon"><path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l.9-4.2A8 8 0 1 1 20 12Z"/></svg>
             <h3>Talk recipes</h3>
-            <p>Comment on shared recipes to ask a question, share a tip or say how yours turned out.</p>
+            <p>Comment on shared recipes, up to 500 characters. Type @ to mention a cook, and fix a typo by editing your own comment.</p>
           </li>
           <li class="feature">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="feature-icon"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2Zm4 4a2 2 0 0 0 4 0"/></svg>
             <h3>Know when cooks react</h3>
-            <p>Get notified when someone saves or comments on your recipe or follows you. Tap the recipe’s name to jump straight to it.</p>
+            <p>Get notified when someone saves or comments on your recipe, mentions you or follows you. Older ones move to a notifications archive, sorted by year and month.</p>
           </li>
           <li class="feature">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="feature-icon"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
@@ -117,7 +117,7 @@
           <li class="feature">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="feature-icon"><path d="M3 3l18 18M7 18h10a4 4 0 0 0 1.5-7.7A6 6 0 0 0 8.3 7.3M5 10.5A4 4 0 0 0 7 18"/></svg>
             <h3>Works offline</h3>
-            <p>Cook without an account. Offline recipes stay on your phone and move to your account if you sign up later.</p>
+            <p>Keep recipes without an account. Offline recipes stay on your phone and move to your account if you sign up later.</p>
           </li>
         </ul>
       </div>
@@ -147,7 +147,7 @@
           <p class="note">Auto-detect is a helper, not a guarantee. If you have allergies, always check the ingredients yourself.</p>
         </div>
         <div class="spotlight-phones">
-          <figure class="phone"><img src="screens/allergens.jpg" alt="New Recipe: Auto-detect has added Shrimp (crustacean shellfish) and Fish sauce (fish) from the ingredients" width="600" height="1333" loading="lazy"></figure>
+          <figure class="phone"><img src="screens/allergens.jpg" alt="New Recipe: Auto-detect has added Hipon (crustacean shellfish) and Patis (fish) from the ingredients" width="600" height="1333" loading="lazy"></figure>
         </div>
       </div>
     </section>
@@ -162,6 +162,36 @@
         <div class="spotlight-phones">
           <figure class="phone"><img src="screens/search.jpg" alt="Search results for egg, showing Tomato and Egg Stir-Fry, Oyakodon and Fried egg" width="600" height="1333" loading="lazy"></figure>
           <figure class="phone"><img src="screens/grid.jpg" alt="Community recipes with dish photos in a two-column grid" width="600" height="1333" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="profile-title">
+      <div class="container spotlight spotlight-reverse">
+        <div class="spotlight-copy">
+          <p class="eyebrow eyebrow-teal">Your cook profile</p>
+          <h2 id="profile-title" class="section-title">A home for your recipes</h2>
+          <p>Your profile gathers everything you cook: your recipes, your followers and the cooks you follow. Add a photo and an About Me of up to 500 characters so other cooks know who’s behind the dishes.</p>
+          <p>Tap any cook’s name to open their profile, read their About Me, see their shared recipes and follow them.</p>
+        </div>
+        <div class="spotlight-phones">
+          <figure class="phone"><img src="screens/profile.jpg" alt="A cook’s profile: photo, name, 4 followers, 5 following, an About Me and their recipes" width="600" height="1333" loading="lazy"></figure>
+          <figure class="phone"><img src="screens/about.jpg" alt="The About Me popup showing the cook’s full introduction" width="600" height="1333" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="talk-title">
+      <div class="container spotlight">
+        <div class="spotlight-copy">
+          <p class="eyebrow eyebrow-teal">Comments and notifications</p>
+          <h2 id="talk-title" class="section-title">Talk about what’s cooking</h2>
+          <p>Ask a question, share a tip or tell the cook how yours turned out. Type @ to mention someone, and they’ll get a notification. Made a typo? Edit your comment; it’s marked “(edited)”.</p>
+          <p>Your inbox tells you when cooks save, comment, mention or follow. Clear it whenever you like: deleted notifications go to your archive, where you can still read them.</p>
+        </div>
+        <div class="spotlight-phones">
+          <figure class="phone"><img src="screens/comments.jpg" alt="Comments on Sinigang na Baboy, with @mentions in teal and a comment marked (edited)" width="600" height="1333" loading="lazy"></figure>
+          <figure class="phone"><img src="screens/notifications.jpg" alt="Notifications: a comment, a mention, a save and two new followers for Sinigang na Baboy" width="600" height="1333" loading="lazy"></figure>
         </div>
       </div>
     </section>
@@ -193,6 +223,11 @@
         <li><figure class="phone"><img src="screens/ingredients.jpg" alt="Start Cooking ingredient checklist for Tomato and Egg Stir-Fry" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Prepare ingredients</span></li>
         <li><figure class="phone"><img src="screens/cook.jpg" alt="Start Cooking timer and steps" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Cook with a timer</span></li>
         <li><figure class="phone"><img src="screens/allergens.jpg" alt="Allergen auto-detect on the New Recipe form" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Allergen auto-detect</span></li>
+        <li><figure class="phone"><img src="screens/profile.jpg" alt="A cook’s profile: photo, name, 4 followers, 5 following, an About Me and their recipes" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Your profile</span></li>
+        <li><figure class="phone"><img src="screens/about.jpg" alt="The About Me popup showing the cook’s full introduction" width="600" height="1333" loading="lazy" draggable="false"></figure><span>About Me</span></li>
+        <li><figure class="phone"><img src="screens/comments.jpg" alt="Comments on Sinigang na Baboy, with @mentions in teal and a comment marked (edited)" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Comments and mentions</span></li>
+        <li><figure class="phone"><img src="screens/notifications.jpg" alt="Notifications: a comment, a mention, a save and two new followers for Sinigang na Baboy" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Notifications</span></li>
+        <li><figure class="phone"><img src="screens/archive.jpg" alt="The Notifications Archive with a 2026 year tab and December 2026 holding 10 notifications" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Notifications archive</span></li>
       </ul>
     </section>
 
@@ -246,11 +281,15 @@
         </details>
         <details>
           <summary>Do I need an account?</summary>
-          <p>No. Choose <strong>Use offline, no account needed</strong> to keep recipes on your phone. Create an account to save community recipes, follow cooks, comment and share your own.</p>
+          <p>No. Choose <strong>Use offline, no account needed</strong> to keep recipes on your phone. Create an account to use Start Cooking, save community recipes, follow cooks, comment and share your own.</p>
         </details>
         <details>
           <summary>What if I see something inappropriate?</summary>
           <p>Report it. Every shared recipe and every comment has a Report option, and a moderator reviews each report. The cook is never told who reported them. Names and comments with offensive words in English, Tagalog or Visayan are refused automatically.</p>
+        </details>
+        <details>
+          <summary>What happens to my information?</summary>
+          <p>Recipes you never share stay on your phone. Your account, shared recipes, comments and notifications are stored with Supabase in Sydney, Australia. Luto2 has no ads, no tracking and never sells your information, and you can delete your account from Settings. The <a href="privacy.html">Privacy Policy</a> has the details, and the <a href="terms.html">Terms and Conditions</a> set the rules for using Luto2.</p>
         </details>
         <details>
           <summary>How do updates work?</summary>
@@ -280,6 +319,7 @@
       </div>
       <div class="footer-info">
         <p>Questions or feedback: <a href="mailto:luto2admin@gmail.com">luto2admin@gmail.com</a></p>
+        <p class="footer-legal"><a href="terms.html">Terms and Conditions</a> · <a href="privacy.html">Privacy Policy</a></p>
         <p class="fine">Luto2 is in testing. Only download it from this page.</p>
       </div>
     </div>
