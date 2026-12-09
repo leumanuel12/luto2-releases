@@ -9,7 +9,7 @@ This repo holds only the website: the app's features, screenshots (`screens/`), 
 - Size: 600x1333 JPEG, quality 85, with a demo status bar (9:41, full battery and Wi-Fi).
 - Retake them when the app's look changes noticeably.
 
-**Legal pages:** `terms.html` and `privacy.html` are generated from the app's `src/data/legal.ts` by `npm run site:legal` in the app repo. Don't edit them by hand; regenerate them whenever the app's terms change (a new `legalVersion`).
+**Legal pages:** `terms.html`, `privacy.html` and `delete-account.html` are generated in the app repo with `node --experimental-strip-types --no-warnings scripts/legal-pages.mjs` (Node 22.13+; not an npm script, because `package.json` scripts are part of the app's native fingerprint): Terms and Privacy from the app's `src/data/legal.ts`, and the account deletion page from the script, with the contact email and date from `legal.ts`. Don't edit them by hand; regenerate them whenever the app's terms change (a new `legalVersion`). `delete-account.html` is the public account deletion link app stores ask for: it explains deleting in the app, asking by email, and what is deleted and kept.
 
 Each version's APK is attached to a [GitHub Release](https://github.com/leumanuel12/luto2-releases/releases) as **`luto2.apk`**. The page's button links to `releases/latest/download/luto2.apk`, which GitHub redirects to the newest release. Version details come from `releases.json` in this repo, not the GitHub API.
 

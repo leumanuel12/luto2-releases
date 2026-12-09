@@ -1002,7 +1002,7 @@ details p {
   text-decoration: none;
 }
 
-/* ---------- Legal pages (terms.html, privacy.html) ---------- */
+/* ---------- Legal pages (terms.html, privacy.html, delete-account.html) ---------- */
 
 .legal h1 {
   margin-bottom: 0.25rem;
@@ -1015,6 +1015,17 @@ details p {
 
 .legal p {
   margin: 0 0 1rem;
+}
+
+/* Lists in the page text (not the contents list, styled below). */
+.legal section ul,
+.legal section ol {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+}
+
+.legal section li {
+  margin-bottom: 0.4rem;
 }
 
 .legal a {

@@ -56,18 +56,20 @@
         <section aria-labelledby="information-you-give-us">
           <h2 id="information-you-give-us">Information you give us</h2>
           <p>Account details: your recovery email, username, display name and password, and when your account was created (shown to you in Settings, in Philippine time). We will use your recovery email only to help you get back into your account. Account recovery is not available yet, so we cannot currently reset a forgotten password. We do not send account confirmation emails, newsletters or marketing.</p>
-          <p>Your kitchen: recipes, ingredients, steps, photos, video links, saved recipes, comments you post, the cooks you follow, an optional profile photo and an optional About Me. Photos are resized on your device before upload, which also removes hidden details such as the location where the photo was taken.</p>
+          <p>Your kitchen: recipes, ingredients, steps, photos, video links, saved recipes, comments you post, the cooks you follow, the users you block, an optional profile photo and an optional About Me. Photos are resized on your device before upload, which also removes hidden details such as the location where the photo was taken.</p>
           <p>Preferences: dark mode, navigation style and recipe layout.</p>
           <p>Offline mode: only the display name you choose, your About Me and the recipes you add.</p>
         </section>
         <section aria-labelledby="where-your-information-is-kept">
           <h2 id="where-your-information-is-kept">Where your information is kept</h2>
-          <p>Your account details, the recipes and photos you share, your comments and the cooks they mention, your profile picture and About Me, saved recipes, the cooks you follow and your notifications are stored with our hosting provider, Supabase, in its Sydney, Australia region, so they work across your devices. Passwords are stored only in hashed form.</p>
+          <p>Your account details, the recipes and photos you share, your comments and the cooks they mention, your profile picture and About Me, saved recipes, the cooks you follow, the users you block and your notifications are stored with our hosting provider, Supabase, in its Sydney, Australia region, so they work across your devices. Passwords are stored only in hashed form.</p>
           <p>Recipes you have never shared and your preferences stay on your device. A recipe you shared and later made private keeps a private copy on our servers, visible only to you, so your other devices still have it. Delete the recipe to remove that copy.</p>
           <p>To protect accounts from password guessing, we record failed login attempts with a scrambled (hashed) form of the username and your network address, and delete these records within a day. Our hosting provider also keeps short-lived technical logs, such as network addresses, to run and secure the service.</p>
           <p>We keep a record of which version of the terms you agreed to and when, for as long as you have an account.</p>
           <p>If you report a recipe, we keep the report (your account, the recipe, its title and cook, the reason and any details you add) so a moderator can review it, and as a record of the decision. Your report is deleted if you delete your account. The cook is never shown who reported them.</p>
           <p>Reporting a comment works the same way. The report also keeps a copy of the comment’s text as it was when you reported it, its author and the recipe’s title, so the moderation record stays complete even if the comment is later edited or deleted.</p>
+          <p>Reporting a cook works the same way. The report keeps a copy of the cook’s username, display name and About Me as they were when you reported them, so a moderator can see what was reported even if the cook later changes it. A moderator may clear a reported About Me.</p>
+          <p>If you block a user, we keep that block, and when you made it, until you unblock them or one of you deletes your account. Only you can see the users you have blocked; the blocked user is not told.</p>
           <p>If you turn on Remember me, your sign-in session is kept on your device so you stay signed in after closing the app. Your password is never stored on the device. With Remember me off, the session ends when the app closes.</p>
           <p>Notifications: your inbox shows your 100 most recent notifications. Notifications you delete from the inbox, and older ones past the newest 100, move to your notifications archive, where you can still read them. The archive keeps your 1,000 most recent archived notifications and automatically deletes older ones. Deleting a notification from the archive deletes it permanently, and you can delete a whole year of the archive at once. Notifications about a recipe are deleted when the recipe is deleted, and save notifications when it is unshared.</p>
           <p>Offline mode stores your display name, About Me and recipes on your device only. They are not sent anywhere.</p>
@@ -81,11 +83,12 @@
         </section>
         <section aria-labelledby="what-other-people-can-see">
           <h2 id="what-other-people-can-see">What other people can see</h2>
-          <p>Recipes you share, comments you post, your username, display name, profile photo, About Me, and followers and following are visible to other cooks. Cooks you follow, cooks whose recipes you save or comment on, and cooks you mention in a comment are told in their notifications. Private recipes, your email and your password are not visible.</p>
+          <p>Recipes you share, comments you post, your username, display name, profile photo, About Me, and followers and following are visible to other cooks. Cooks you follow, cooks whose recipes you save or comment on, and cooks you mention in a comment are told in their notifications, unless they have blocked you. Private recipes, your email, your password, the users you block and the reports you send are not visible.</p>
         </section>
         <section aria-labelledby="your-choices">
           <h2 id="your-choices">Your choices</h2>
-          <p>You can edit your username and display name in Settings, and your About Me from your profile. You can edit or delete any comment of yours, delete any recipe of yours, stop remembering your login, and delete your account in Settings. You can move notifications to your notifications archive and delete them permanently from there. Deleting your account permanently removes your account details, recipes, photos, comments, profile picture, About Me, saved recipes, follows, notifications (including the archive) and terms records from our servers. Copies of your comments kept in other cooks’ reports stay as the moderation record. Recipes stored only on your device stay there until you delete them or remove the app.</p>
+          <p>You can edit your username and display name in Settings, and your About Me from your profile. You can edit or delete any comment of yours, delete any recipe of yours, stop remembering your login, and delete your account in Settings. You can move notifications to your notifications archive and delete them permanently from there. You can block and unblock users. Deleting your account permanently removes your account details, recipes, photos, comments, profile picture, About Me, saved recipes, follows, blocks, the reports you sent, notifications (including the archive) and terms records from our servers. Copies of your comments, name and About Me kept in other cooks’ reports stay as the moderation record. Recipes stored only on your device stay there until you delete them or remove the app.</p>
+          <p>If you cannot use the app, you can ask us to delete your account by email. Send the request from your account’s recovery email address and include your username, so we can confirm the account is yours. We delete the account within 30 days and reply when it is done. The same information is deleted as when you delete your account in the app.</p>
           <p>Removing the app or clearing its data deletes everything Luto2 has stored on your device, including offline recipes.</p>
         </section>
         <section aria-labelledby="keeping-information-safe">
@@ -116,7 +119,7 @@
       </div>
       <div class="footer-info">
         <p>Questions or feedback: <a href="mailto:luto2admin@gmail.com">luto2admin@gmail.com</a></p>
-        <p class="footer-legal"><a href="terms.html">Terms and Conditions</a> · <a href="privacy.html" aria-current="page">Privacy Policy</a></p>
+        <p class="footer-legal"><a href="terms.html">Terms and Conditions</a> · <a href="privacy.html" aria-current="page">Privacy Policy</a> · <a href="delete-account.html">Delete your account</a></p>
         <p class="fine">Luto2 is in testing. Only download it from this site.</p>
       </div>
     </div>
