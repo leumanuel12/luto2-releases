@@ -984,6 +984,13 @@ details p {
   margin-bottom: 0.75rem;
 }
 
+/* Twice the size set in the HTML, so the logo and tagline balance the three
+   lines of contact and legal links on the right. */
+.footer-brand img {
+  width: 160px;
+  height: auto;
+}
+
 .site-footer a {
   color: var(--teal-dark);
 }
