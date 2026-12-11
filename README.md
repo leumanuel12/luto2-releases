@@ -5,8 +5,9 @@ Download page for the Luto2 Android app: https://leumanuel12.github.io/luto2-rel
 This repo holds only the website: the app's features, screenshots (`screens/`), install steps, FAQ, the download, and the Terms and Privacy pages.
 
 **Screenshots:**
-- Taken on the Android emulator in Expo Go, in dark mode, signed in to **staging** as luto2admin. Comments, notifications and follows come from staging test cooks; never show real users' data from production.
-- Size: 600x1333 JPEG, quality 85, with a demo status bar (9:41, full battery and Wi-Fi).
+- Taken on the Android emulator in Expo Go against **staging**, in dark mode. Most feature screenshots use the luto2admin test account; the ban notice uses a dedicated staging demonstration account. Comments, notifications and follows come from staging test cooks; never show real users' data from production.
+- Size: 600x1333 JPEG, quality 85. New captures retain the emulator status bar; older screenshots may show the demo 9:41 status bar.
+- Check every screenshot and its alt text before publishing. Exclude dummy recipes such as Ginataang Rathalos and Fried egg (Sunny side up), including images where they appear behind a modal.
 - Retake them when the app's look changes noticeably.
 
 **Legal pages:** `terms.html`, `privacy.html` and `delete-account.html` are generated in the app repo with `node --experimental-strip-types --no-warnings scripts/legal-pages.mjs` (Node 22.13+; not an npm script, because `package.json` scripts are part of the app's native fingerprint): Terms and Privacy from the app's `src/data/legal.ts`, and the account deletion page from the script, with the contact email and date from `legal.ts`. Don't edit them by hand; regenerate them whenever the app's terms change (a new `legalVersion`). `delete-account.html` is the public account deletion link app stores ask for: it explains deleting in the app, asking by email, and what is deleted and kept.
