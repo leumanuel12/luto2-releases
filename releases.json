@@ -1,11 +1,11 @@
 [
   {
-    "version": "1.0.0",
-    "tag": "v1.0.0-build2",
+    "version": "1.1.0",
+    "tag": "v1.1.0",
     "date": "2026-12-12",
-    "sizeBytes": 116448247,
+    "sizeBytes": 116469371,
     "notes": "Cooking timer alarm: when a step timer finishes, Luto2 plays an alarm sound and keeps the screen awake while you cook. If your phone is locked or the app is in the background, a notification with the alarm sound tells you the timer is done.\nYour own comments are marked (You), with a cleaner login and start-up screen.\nInstall it over your current app: your account and recipes stay.",
-    "sha256": "f558293dfa7b588a977d37515aa831bdf5b3bedc8039987844d8522374428a11",
+    "sha256": "400ddbb786a089d8712e33d992cf7ea79049d251b57b9ffb438c9206faded373",
     "runtimeVersion": "44a026a8d76d44fbbd7724a14cbf94a29e1ea417"
   },
   {
