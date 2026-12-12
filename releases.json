@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.2.0",
+    "tag": "v1.2.0",
+    "date": "2026-12-12",
+    "sizeBytes": 119322287,
+    "notes": "On-time cooking alarm: when the timer runs out, your phone now rings and vibrates right away, even when it's locked.\nChoose your alarm in Settings > Timer alarm: Oven beeper, Rising chime, Kitchen bell, Marimba or Gentle pulse, with a preview of each.\nCooking reminders: with a minute left, Luto2 reminds you of any unchecked steps, and if you finish every step early, it offers to finish cooking.\nYour profile now lists your newest recipes first. Settings is reorganised, and Home has a fresh look.\nThe Privacy Policy now mentions the new-version check, so you'll be asked to agree to the updated terms.\nInstall it over your current app: your account and recipes stay.",
+    "sha256": "14a066f807e17f625acb17c7675f24726f4052fb4019b8f1bbf68882f8c71843",
+    "runtimeVersion": "767aa5128375cf995300b8115516be9bcdd3c9e9"
+  },
+  {
     "version": "1.1.0",
     "tag": "v1.1.0",
     "date": "2026-12-12",
