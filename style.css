@@ -711,13 +711,20 @@ main .phone:has(img:focus-visible)::after {
    as fits the viewport, never past the 600 px source. Frame padding and corners
    scale with it, in the same proportions as the small phones. */
 .lightbox {
-  --w: min(calc((100dvh - 4rem) * 600 / 1333), calc(100vw - 3rem), 600px);
+  /* Narrower than the screen so the previous and next buttons fit beside it. */
+  --w: min(calc((100dvh - 6.5rem) * 600 / 1333), calc(100vw - 8.5rem), 600px);
   padding: 0;
   border: 0;
   background: transparent;
   overflow: visible;
   max-width: none;
   max-height: none;
+}
+
+/* The dialog only holds focus after a click on the image; its buttons show their own focus. */
+.lightbox:focus,
+.lightbox:focus-visible {
+  outline: none;
 }
 
 .lightbox::backdrop {
@@ -757,6 +764,72 @@ main .phone:has(img:focus-visible)::after {
 .lightbox-close:focus-visible {
   outline: 3px solid var(--yellow);
   outline-offset: 3px;
+}
+
+/* Previous and next, centred on either side of the enlarged phone. */
+.lightbox-step {
+  position: fixed;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.lightbox-prev {
+  left: max(0.75rem, calc(50% - var(--w) / 2 - 4.25rem));
+}
+
+.lightbox-next {
+  right: max(0.75rem, calc(50% - var(--w) / 2 - 4.25rem));
+}
+
+.lightbox-step:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+/* Caption under the phone: the gallery title and position, plus the
+   arrow-key hint where a keyboard and mouse are likely. */
+.lightbox-caption {
+  position: fixed;
+  left: 50%;
+  bottom: 0.75rem;
+  translate: -50% 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.55);
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.lightbox-title {
+  font-weight: 600;
+}
+
+.lightbox-count,
+.lightbox-hint {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.lightbox-hint {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lightbox-hint {
+    display: inline;
+  }
+
+  .lightbox-hint::before {
+    content: "· ";
+  }
 }
 
 html:has(.lightbox[open]) {
