@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.3.0",
+    "tag": "v1.3.0",
+    "date": "2026-12-13",
+    "sizeBytes": 119379959,
+    "notes": "Read steps aloud: in Start Cooking, once your timer is running, tap \"Read step aloud\" to hear the next step. It reads one step and checks it off. The button stays pinned at the top while you scroll.\nChoose the voice and speed in Settings > Reading voice, with a preview of each voice. Only voices installed on your phone are listed; download more in your phone's text-to-speech settings.\nSupport the Developer now asks you to rate and share Luto2 and send us feedback.\nIf the timer alarm on a locked phone arrives late, allow \"Alarms & reminders\" for Luto2 in your phone's settings.\nThe Privacy Policy now covers reading steps aloud, so you'll be asked to agree to the updated terms.\nInstall it over your current app: your account and recipes stay.",
+    "sha256": "139b0fd5fed73fa10bb90360c7986ce3f8b4aa669abe7bf6a1d7e470b8d4c7eb",
+    "runtimeVersion": "7fb037093a445163226023450ae5f19cff38f161"
+  },
+  {
     "version": "1.2.0",
     "tag": "v1.2.0",
     "date": "2026-12-12",
