@@ -49,6 +49,19 @@ function downloadLink(release, isLatest) {
   return link;
 }
 
+// An "open in a popup" icon: four corners pointing out, built without parsing HTML.
+function expandIcon() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', 'icon');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', 'M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6');
+  svg.append(path);
+  return svg;
+}
+
 // The whole version in the popup: title, date and size, every note, the
 // checksum and its download link.
 function openRelease(release, isLatest) {
@@ -111,15 +124,32 @@ async function loadReleases() {
 
     // Earlier versions: a scrolling list where opening one closes the others
     // (the shared name), so it never grows past its height.
+    // Each version shows its full notes when opened. The popup button sits at
+    // the right end of the title row, beside the <details> rather than in its
+    // summary, so it never opens or closes the row (and isn't a button nested
+    // in the summary's own button).
     for (const release of older) {
       const details = make('details');
       details.setAttribute('name', 'earlier-version');
       details.append(make('summary', undefined, `Version ${release.version} · ${formatDate(release.date)}`));
       const body = make('div', 'latest');
       body.append(downloadLink(release, false));
-      renderDetails(release, body);
+      renderDetails(release, body, { full: true });
       details.append(body);
-      olderEl.append(details);
+
+      const popup = make('button', 'version-popup');
+      popup.type = 'button';
+      popup.setAttribute('aria-haspopup', 'dialog');
+      popup.setAttribute('aria-label', `Show version ${release.version} in a popup`);
+      popup.title = 'Show in a popup';
+      popup.append(expandIcon());
+      popup.addEventListener('click', () => {
+        openRelease(release, false);
+      });
+
+      const row = make('div', 'version-row');
+      row.append(details, popup);
+      olderEl.append(row);
     }
     historyEl.hidden = older.length === 0;
   } catch (error) {

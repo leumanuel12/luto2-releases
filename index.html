@@ -399,6 +399,16 @@
       </button>
     </form>
     <div class="detail-body"></div>
+    <!-- Shown only for the feature cards: step through them without closing. -->
+    <div class="detail-steps" hidden>
+      <button type="button" class="arrow detail-prev" aria-label="Previous feature">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <p class="detail-count" aria-live="polite"></p>
+      <button type="button" class="arrow detail-next" aria-label="Next feature">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
   </dialog>
 
   <dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot" tabindex="-1">

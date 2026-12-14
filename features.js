@@ -1,10 +1,11 @@
 // Feature cards: each card's text is cut to a few lines with "… Read More",
 // and a click anywhere on the card (or Enter on its title) opens the whole
-// card in a popup, whether or not its text was cut.
+// card in a popup, whether or not its text was cut. In the popup, arrows (and
+// the arrow keys, or a swipe) step through every card in page order.
 
-import { clamp, openDetail, readMoreLabel } from './readmore.js';
+import { clamp, openSeries, readMoreLabel } from './readmore.js';
 
-for (const card of document.querySelectorAll('.feature')) {
+const cards = [...document.querySelectorAll('.feature')].map((card) => {
   const heading = card.querySelector('h3');
   const text = card.querySelector('p');
   const icon = card.querySelector('.feature-icon');
@@ -22,15 +23,25 @@ for (const card of document.querySelectorAll('.feature')) {
   label.setAttribute('aria-hidden', 'true');
   clamp(text, label);
 
-  open.addEventListener('click', () => {
-    openDetail((box) => {
-      const art = icon.cloneNode(true);
-      const title = document.createElement('h1');
-      title.id = 'detail-title';
-      title.textContent = open.textContent;
-      const full = document.createElement('p');
-      full.textContent = text.textContent;
-      box.append(art, title, full);
-    });
+  return { open, text, icon };
+});
+
+// Fills the popup with card `index`: its icon, title and full text.
+const series = {
+  length: cards.length,
+  fill(index, box) {
+    const card = cards[index];
+    const title = document.createElement('h1');
+    title.id = 'detail-title';
+    title.textContent = card.open.textContent;
+    const full = document.createElement('p');
+    full.textContent = card.text.textContent;
+    box.append(card.icon.cloneNode(true), title, full);
+  },
+};
+
+cards.forEach((card, index) => {
+  card.open.addEventListener('click', () => {
+    openSeries(series, index);
   });
-}
+});

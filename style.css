@@ -1242,7 +1242,8 @@ button.read-more-label:hover {
   outline-offset: 3px;
 }
 
-/* Version notes: four lines, then "… Read More". */
+/* The newest version's notes: four lines, then "… Read More". Earlier
+   versions show their notes in full. */
 .download-card .notes {
   --lines: 4;
 }
@@ -1257,12 +1258,47 @@ button.read-more-label:hover {
   padding-right: 0.5rem;
 }
 
+/* One row per version: the details, and the popup button over the right end
+   of its title row. The rows carry the dividers (each details is the only
+   one in its row, so the FAQ's last-of-type border would match them all). */
+.version-row {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+
+.version-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
 #older details {
   padding: 0.75rem 0;
+  border: 0;
 }
 
 #older summary {
   font-size: 1rem;
+  /* Keeps the title clear of the popup button. */
+  padding-right: 3rem;
+}
+
+.version-popup {
+  position: absolute;
+  top: 0.45rem;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--teal);
+  cursor: pointer;
+}
+
+.version-popup:hover {
+  background: var(--surface);
 }
 
 #older .latest {
@@ -1339,6 +1375,35 @@ button.read-more-label:hover {
 .detail-body .btn {
   justify-self: start;
   margin-top: 0.25rem;
+}
+
+/* Previous, the position ("2 of 8") and next, under the feature text. */
+.detail-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.detail-steps[hidden] {
+  display: none;
+}
+
+.detail-steps .arrow {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.detail-steps .arrow:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.detail-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
