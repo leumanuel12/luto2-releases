@@ -24,13 +24,13 @@ The hero's "Total Downloads" count comes from `downloads.json`, which this site 
 2. Create a release here:
    - **Tag:** `v<version>`, e.g. `v1.0.0`. If the same version is rebuilt, use `v1.0.0-build2`.
    - **Title:** `Luto2 <version>`.
-   - **Notes:** plain text describing what changed for users.
+   - **Notes:** plain text describing what changed for users, one point per line.
    - **File:** attach the APK renamed to exactly `luto2.apk`.
 3. Don't mark it as a pre-release: `latest` skips those.
 4. Add the version at the **top** of `releases.json`, with these fields:
    - `version`, `tag`, `date` (YYYY-MM-DD)
    - `sizeBytes`
-   - `notes`
+   - `notes`: one point per line (`\n` between them). The site shows each line as a bullet.
    - `sha256` (on Windows: `Get-FileHash luto2.apk`)
 
    Then commit and push.

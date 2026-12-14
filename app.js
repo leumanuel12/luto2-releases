@@ -77,13 +77,26 @@ function openRelease(release, isLatest) {
   });
 }
 
+// A release's notes as separate points: one per line of its text, blank
+// lines skipped.
+function notePoints(notes) {
+  return (notes ?? '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
 // Adds a release's date, size, notes and checksum to a container. Outside the
 // popup the notes are cut to a few lines, with "… Read More" opening the
 // whole version.
 function renderDetails(release, container, { full = false, isLatest = false } = {}) {
   container.append(make('p', 'meta', `${formatDate(release.date)} · ${formatSize(release.sizeBytes)}`));
-  if (release.notes) {
-    const notes = make('p', 'notes', release.notes);
+  const points = notePoints(release.notes);
+  if (points.length > 0) {
+    const notes = make('ul', 'notes');
+    for (const point of points) {
+      notes.append(make('li', undefined, point));
+    }
     container.append(notes);
     if (!full) {
       const more = make('button', 'read-more-label');

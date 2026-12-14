@@ -922,11 +922,19 @@ html:has(.lightbox[open]) {
   margin-left: 0.5rem;
 }
 
-/* Release notes are shown as plain text with their line breaks kept. */
+/* Release notes: one bullet per line of the release's notes. */
 .notes {
   margin: 0;
-  white-space: pre-line;
+  padding-left: 1.25rem;
   overflow-wrap: anywhere;
+}
+
+.notes li + li {
+  margin-top: 0.35rem;
+}
+
+.notes li::marker {
+  color: var(--teal);
 }
 
 .checksum {
