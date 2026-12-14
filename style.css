@@ -1450,3 +1450,212 @@ button.read-more-label:hover {
     }
   }
 }
+
+/* ---------- Intro video popup ---------- */
+
+/* Not modal (dialog.show()): large in the centre of the screen, fixed while
+   the page scrolls behind it, until the visitor closes it. As wide as the
+   screen allows, up to 60rem, and never taller than the screen: the width is
+   also capped by the height left for the 16:9 video after its title and
+   credit (about 7rem). */
+.video-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  width: min(60rem, calc(100vw - 2rem), calc((100dvh - 7rem) * 16 / 9));
+  height: fit-content;
+  margin: auto;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-block);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.4);
+}
+
+.video-popup[open] {
+  display: grid;
+  gap: 0.5rem;
+  animation: video-popup-in 0.35s ease both;
+}
+
+@keyframes video-popup-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-popup[open] {
+    animation: none;
+  }
+}
+
+.video-popup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.video-popup-title {
+  margin: 0 0 0 0.25rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.video-popup-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--red);
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.video-popup-close:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.video-popup-player {
+  position: relative;
+}
+
+/* Over the top of the video while it plays muted. */
+.video-popup-sound {
+  position: absolute;
+  top: 0.75rem;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+}
+
+.video-popup-sound[hidden] {
+  display: none;
+}
+
+.video-popup-sound:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.video-popup video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-control);
+  background: #000000;
+}
+
+.video-popup-credit {
+  margin: 0 0 0 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+@media (max-width: 36rem) {
+  .video-popup {
+    padding: 0.75rem;
+  }
+
+  .video-popup-title {
+    font-size: 1rem;
+  }
+
+  .video-popup-sound {
+    top: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* ---------- Watch-again button ---------- */
+
+/* Sticky in the bottom-left corner (back-to-top has the right) while the
+   intro video is closed. On phones it shrinks to a round play button. */
+.watch-again {
+  position: fixed;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding: 0 1.1rem 0 0.95rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--red);
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
+  animation: watch-again-in 0.3s ease both;
+}
+
+.watch-again[hidden] {
+  display: none;
+}
+
+.watch-again:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+@keyframes watch-again-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@media (hover: hover) {
+  .watch-again:hover {
+    background: var(--red-deep);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watch-again {
+    animation: none;
+  }
+}
+
+@media (max-width: 36rem) {
+  .watch-again {
+    width: 3rem;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .watch-again span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

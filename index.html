@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <!-- Only this page's own files, including releases.json and downloads.json. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#B02010">
   <meta name="description" content="Luto2 is a recipe app for home cooks: keep your recipes, cook step by step, share them, find recipes by dish or cook, and comment, mention and follow other cooks. Download it for Android.">
@@ -26,6 +26,7 @@
   <script type="module" src="gallery.js"></script>
   <script type="module" src="lightbox.js"></script>
   <script type="module" src="to-top.js"></script>
+  <script type="module" src="intro-video.js"></script>
   <script type="module" src="animations.js"></script>
 </head>
 <body>
@@ -410,6 +411,36 @@
         <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M9 5l7 7-7 7"/></svg>
       </button>
     </div>
+  </dialog>
+
+  <!-- Reopens the intro video. intro-video.js shows it whenever the video is
+       closed; without JavaScript it stays hidden. -->
+  <button type="button" class="watch-again" id="watch-again" hidden>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+    <span>Watch video</span>
+  </button>
+
+  <!-- The intro video. intro-video.js opens it a few seconds after the page
+       loads. It is not modal: the page scrolls and works behind it, and it
+       stays until the visitor closes it. -->
+  <dialog class="video-popup" id="video-popup" aria-labelledby="video-popup-title">
+    <div class="video-popup-head">
+      <p class="video-popup-title" id="video-popup-title">See Luto2 in 30 seconds</p>
+      <button type="button" class="video-popup-close" aria-label="Close video">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="video-popup-player">
+      <video src="media/luto2-intro.mp4" width="1280" height="720" controls playsinline preload="none" title="Luto2 intro"></video>
+      <!-- Shown only while the browser makes it play muted (see intro-video.js). -->
+      <button type="button" class="video-popup-sound" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Tap for sound
+      </button>
+    </div>
+    <!-- The music was made with Eleven Music on a paid ElevenLabs plan, whose
+         terms require crediting "Eleven Music". -->
+    <p class="video-popup-credit">Music: Eleven Music (ElevenLabs)</p>
   </dialog>
 
   <dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot" tabindex="-1">
