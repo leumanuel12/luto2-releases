@@ -894,6 +894,11 @@ html:has(.lightbox[open]) {
   margin-top: 0.5rem;
 }
 
+/* While APK downloads are paused, the join button sits above the version notes. */
+.download-card > .btn + .latest {
+  margin-top: 1.25rem;
+}
+
 .latest {
   display: grid;
   gap: 0.5rem;

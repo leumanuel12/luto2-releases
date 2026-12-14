@@ -1,9 +1,7 @@
-// Shows version details from releases.json (newest first). The download buttons
-// are fixed links in index.html, so they work even if this file fails.
+// Shows version details from releases.json (newest first). APK downloads are
+// paused while Luto2 is tested on Google Play, so versions have no download link.
 
 import { clamp, openDetail } from './readmore.js';
-
-const repo = 'leumanuel12/luto2-releases';
 
 const heroMetaEl = document.getElementById('hero-meta');
 const latestEl = document.getElementById('latest');
@@ -22,11 +20,6 @@ function make(tag, className, text) {
   return el;
 }
 
-// Formats a byte count as megabytes, e.g. "108.5 MB".
-function formatSize(bytes) {
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
 // Formats a YYYY-MM-DD date as a readable date.
 function formatDate(isoDate) {
   return new Date(`${isoDate}T12:00:00`).toLocaleDateString(undefined, {
@@ -34,19 +27,6 @@ function formatDate(isoDate) {
     month: 'long',
     day: 'numeric',
   });
-}
-
-// The download link for a version: the big button for the newest one, a text
-// link for earlier ones.
-function downloadLink(release, isLatest) {
-  if (isLatest) {
-    const button = make('a', 'btn btn-yellow', 'Download APK');
-    button.href = `https://github.com/${repo}/releases/latest/download/luto2.apk`;
-    return button;
-  }
-  const link = make('a', undefined, `Download version ${release.version}`);
-  link.href = `https://github.com/${repo}/releases/download/${release.tag}/luto2.apk`;
-  return link;
 }
 
 // An "open in a popup" icon: four corners pointing out, built without parsing HTML.
@@ -62,8 +42,7 @@ function expandIcon() {
   return svg;
 }
 
-// The whole version in the popup: title, date and size, every note, the
-// checksum and its download link.
+// The whole version in the popup: title, date and every note.
 function openRelease(release, isLatest) {
   openDetail((box) => {
     const title = make('h1', undefined, `Version ${release.version}`);
@@ -73,7 +52,6 @@ function openRelease(release, isLatest) {
     }
     box.append(title);
     renderDetails(release, box, { full: true });
-    box.append(downloadLink(release, isLatest));
   });
 }
 
@@ -86,11 +64,11 @@ function notePoints(notes) {
     .filter(Boolean);
 }
 
-// Adds a release's date, size, notes and checksum to a container. Outside the
+// Adds a release's date and notes to a container. Outside the
 // popup the notes are cut to a few lines, with "… Read More" opening the
 // whole version.
 function renderDetails(release, container, { full = false, isLatest = false } = {}) {
-  container.append(make('p', 'meta', `${formatDate(release.date)} · ${formatSize(release.sizeBytes)}`));
+  container.append(make('p', 'meta', formatDate(release.date)));
   const points = notePoints(release.notes);
   if (points.length > 0) {
     const notes = make('ul', 'notes');
@@ -110,9 +88,6 @@ function renderDetails(release, container, { full = false, isLatest = false } = 
       clamp(notes, more);
     }
   }
-  if (release.sha256) {
-    container.append(make('p', 'checksum', `SHA-256: ${release.sha256}`));
-  }
 }
 
 // Loads releases.json and fills in the latest version and the history.
@@ -128,7 +103,7 @@ async function loadReleases() {
     }
 
     const [latest, ...older] = releases;
-    heroMetaEl.textContent = `Free · Android · Version ${latest.version} · ${formatSize(latest.sizeBytes)}`;
+    heroMetaEl.textContent = `Free · Android · Version ${latest.version}`;
 
     const heading = make('h3', undefined, `Version ${latest.version}`);
     heading.append(make('span', 'badge', 'Latest'));
@@ -146,7 +121,6 @@ async function loadReleases() {
       details.setAttribute('name', 'earlier-version');
       details.append(make('summary', undefined, `Version ${release.version} · ${formatDate(release.date)}`));
       const body = make('div', 'latest');
-      body.append(downloadLink(release, false));
       renderDetails(release, body, { full: true });
       details.append(body);
 
