@@ -1453,16 +1453,17 @@ button.read-more-label:hover {
 
 /* ---------- Intro video popup ---------- */
 
-/* Not modal (dialog.show()): large in the centre of the screen, fixed while
-   the page scrolls behind it, until the visitor closes it. As wide as the
-   screen allows, up to 60rem, and never taller than the screen: the width is
-   also capped by the height left for the 16:9 video after its title and
-   credit (about 7rem). */
+/* Modal (dialog.showModal()): large in the centre of the screen over a dimmed,
+   blurred page, until the visitor closes it. As wide as the
+   page's .container content (--max less its 1.5rem side padding), and never
+   taller than the screen: on short screens the width is also capped by the
+   height left for the 16:9 video after the title, credit and padding (about
+   8rem), plus the 2rem of side padding. */
 .video-popup {
   position: fixed;
   inset: 0;
   z-index: 7;
-  width: min(60rem, calc(100vw - 2rem), calc((100dvh - 7rem) * 16 / 9));
+  width: min(calc(var(--max) - 3rem), calc(100vw - 3rem), calc((100dvh - 8rem) * 16 / 9 + 2rem));
   height: fit-content;
   margin: auto;
   padding: 1rem;
@@ -1479,6 +1480,21 @@ button.read-more-label:hover {
   animation: video-popup-in 0.35s ease both;
 }
 
+.video-popup::backdrop {
+  background: rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(6px);
+}
+
+.video-popup[open]::backdrop {
+  animation: video-popup-fade 0.35s ease both;
+}
+
+@keyframes video-popup-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes video-popup-in {
   from {
     opacity: 0;
@@ -1487,7 +1503,8 @@ button.read-more-label:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .video-popup[open] {
+  .video-popup[open],
+  .video-popup[open]::backdrop {
     animation: none;
   }
 }

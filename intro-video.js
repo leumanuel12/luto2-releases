@@ -1,6 +1,6 @@
 // The intro video popup: opens a few seconds after the page loads, large in
-// the centre of the screen, stays there while the visitor scrolls, and stays
-// until they close it. Closing it keeps it away for the rest of the browser
+// the centre of the screen over a dimmed, blurred page (a modal dialog), and
+// stays until the visitor closes it with × or Escape. Closing it keeps it away for the rest of the browser
 // session (sessionStorage), so coming back from the Terms page doesn't show it
 // again.
 //
@@ -9,7 +9,7 @@
 // for sound" button, and the visitor's first click or key press anywhere turns
 // the sound on.
 
-const DELAY_MS = 4000;
+const DELAY_MS = 3000;
 const STORAGE_KEY = 'luto2.introVideoClosed';
 
 const popup = document.getElementById('video-popup');
@@ -81,8 +81,12 @@ async function startPlaying() {
 }
 
 function open() {
-  // show(), not showModal(): the page behind keeps scrolling and working.
-  popup.show();
+  // Another popup (a screenshot or feature) is open: wait until it closes.
+  if (document.querySelector('dialog:modal')) {
+    setTimeout(open, 1000);
+    return;
+  }
+  popup.showModal();
   watchAgain.hidden = true;
   video.preload = 'auto';
   // Visitors who ask for reduced motion start it themselves, with sound.
@@ -101,9 +105,11 @@ video.addEventListener('volumechange', () => {
   }
 });
 
-closeButton.addEventListener('click', () => {
+closeButton.addEventListener('click', () => popup.close());
+
+// Closed by ×, or by Escape (the dialog's own cancel).
+popup.addEventListener('close', () => {
   video.pause();
-  popup.close();
   stopWaitingForGesture();
   rememberClosed();
   watchAgain.hidden = false;
@@ -112,20 +118,13 @@ closeButton.addEventListener('click', () => {
 // The sticky button replays it from the start. Its click is a user gesture,
 // so the video plays with sound, even for visitors who ask for reduced motion.
 watchAgain.addEventListener('click', () => {
-  popup.show();
+  popup.showModal();
   watchAgain.hidden = true;
   video.preload = 'auto';
   video.currentTime = 0;
   soundOn();
   video.play().catch(() => {});
   closeButton.focus();
-});
-
-// Escape closes it too while focus is inside it.
-popup.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    closeButton.click();
-  }
 });
 
 if (wasClosed()) {
