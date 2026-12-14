@@ -191,4 +191,6 @@ async function loadDownloads() {
 }
 
 loadReleases();
-loadDownloads();
+// The Total Downloads line is hidden while APK downloads are paused (Play closed
+// testing, since 2026-12-15). Call loadDownloads() again to bring it back.
+
