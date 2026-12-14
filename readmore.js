@@ -21,6 +21,7 @@ function render(fill) {
 export function openDetail(fill) {
   series = null;
   steps.hidden = true;
+  dialog.classList.remove('is-series');
   render(fill);
   dialog.showModal();
 }
@@ -30,6 +31,7 @@ export function openDetail(fill) {
 export function openSeries(list, index) {
   series = list;
   steps.hidden = list.length < 2;
+  dialog.classList.toggle('is-series', list.length > 1);
   show(index);
   dialog.showModal();
 }
@@ -100,8 +102,10 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     );
   };
   let pressedOutside = false;
+  // Only the backdrop counts: the arrows sit outside the box but inside the
+  // dialog, and a press on them targets the arrow, not the dialog.
   dialog.addEventListener('pointerdown', (event) => {
-    pressedOutside = outside(event);
+    pressedOutside = event.target === dialog && outside(event);
   });
   dialog.addEventListener('pointerup', (event) => {
     if (pressedOutside && outside(event)) {

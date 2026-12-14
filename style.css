@@ -1377,13 +1377,18 @@ button.read-more-label:hover {
   margin-top: 0.25rem;
 }
 
-/* Previous, the position ("2 of 8") and next, under the feature text. */
+/* Feature cards: previous and next sit outside the popup at either side,
+   and the position ("3 of 8") in a pill at the bottom, like the screenshot
+   lightbox. The popup narrows on small screens so the arrows fit beside it.
+   They are fixed to the screen; the popup's opening animation uses opacity
+   only, because a translate would make the popup their containing block. */
+.detail-dialog.is-series {
+  --dw: min(36rem, calc(100vw - 7.5rem));
+  width: var(--dw);
+}
+
 .detail-steps {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  display: contents;
 }
 
 .detail-steps[hidden] {
@@ -1391,27 +1396,49 @@ button.read-more-label:hover {
 }
 
 .detail-steps .arrow {
-  width: 2.5rem;
-  height: 2.5rem;
+  position: fixed;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.detail-prev {
+  left: max(0.5rem, calc(50% - var(--dw) / 2 - 4.25rem));
+}
+
+.detail-next {
+  right: max(0.5rem, calc(50% - var(--dw) / 2 - 4.25rem));
 }
 
 .detail-steps .arrow:focus-visible {
-  outline: 3px solid var(--teal);
+  outline: 3px solid var(--yellow);
   outline-offset: 3px;
 }
 
 .detail-count {
+  position: fixed;
+  left: 50%;
+  bottom: 0.75rem;
+  translate: -50% 0;
   margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.55);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 30rem) {
+  .detail-steps .arrow {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .detail-dialog[open] {
-    transition: opacity 0.2s ease, translate 0.2s ease;
+    transition: opacity 0.2s ease;
     @starting-style {
       opacity: 0;
-      translate: 0 12px;
     }
   }
 }
