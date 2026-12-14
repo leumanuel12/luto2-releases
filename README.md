@@ -1,6 +1,6 @@
 # Luto2 releases
 
-Download page for the Luto2 Android app: https://leumanuel12.github.io/luto2-releases/
+Download page for the Luto2 Android app: https://luto2.com/
 
 This repo holds only the website: the app's features, screenshots (`screens/`), install steps, FAQ, the download, and the Terms and Privacy pages.
 
