@@ -1,6 +1,8 @@
 // Shows version details from releases.json (newest first). The download buttons
 // are fixed links in index.html, so they work even if this file fails.
 
+import { clamp, openDetail } from './readmore.js';
+
 const repo = 'leumanuel12/luto2-releases';
 
 const heroMetaEl = document.getElementById('hero-meta');
@@ -34,11 +36,53 @@ function formatDate(isoDate) {
   });
 }
 
-// Adds a release's date, size, notes and checksum to a container.
-function renderDetails(release, container) {
+// The download link for a version: the big button for the newest one, a text
+// link for earlier ones.
+function downloadLink(release, isLatest) {
+  if (isLatest) {
+    const button = make('a', 'btn btn-yellow', 'Download APK');
+    button.href = `https://github.com/${repo}/releases/latest/download/luto2.apk`;
+    return button;
+  }
+  const link = make('a', undefined, `Download version ${release.version}`);
+  link.href = `https://github.com/${repo}/releases/download/${release.tag}/luto2.apk`;
+  return link;
+}
+
+// The whole version in the popup: title, date and size, every note, the
+// checksum and its download link.
+function openRelease(release, isLatest) {
+  openDetail((box) => {
+    const title = make('h1', undefined, `Version ${release.version}`);
+    title.id = 'detail-title';
+    if (isLatest) {
+      title.append(make('span', 'badge', 'Latest'));
+    }
+    box.append(title);
+    renderDetails(release, box, { full: true });
+    box.append(downloadLink(release, isLatest));
+  });
+}
+
+// Adds a release's date, size, notes and checksum to a container. Outside the
+// popup the notes are cut to a few lines, with "… Read More" opening the
+// whole version.
+function renderDetails(release, container, { full = false, isLatest = false } = {}) {
   container.append(make('p', 'meta', `${formatDate(release.date)} · ${formatSize(release.sizeBytes)}`));
   if (release.notes) {
-    container.append(make('p', 'notes', release.notes));
+    const notes = make('p', 'notes', release.notes);
+    container.append(notes);
+    if (!full) {
+      const more = make('button', 'read-more-label');
+      more.type = 'button';
+      more.textContent = '… Read More';
+      more.setAttribute('aria-haspopup', 'dialog');
+      more.setAttribute('aria-label', `Read More: all of version ${release.version}`);
+      more.addEventListener('click', () => {
+        openRelease(release, isLatest);
+      });
+      clamp(notes, more);
+    }
   }
   if (release.sha256) {
     container.append(make('p', 'checksum', `SHA-256: ${release.sha256}`));
@@ -63,15 +107,16 @@ async function loadReleases() {
     const heading = make('h3', undefined, `Version ${latest.version}`);
     heading.append(make('span', 'badge', 'Latest'));
     latestEl.append(heading);
-    renderDetails(latest, latestEl);
+    renderDetails(latest, latestEl, { isLatest: true });
 
+    // Earlier versions: a scrolling list where opening one closes the others
+    // (the shared name), so it never grows past its height.
     for (const release of older) {
       const details = make('details');
+      details.setAttribute('name', 'earlier-version');
       details.append(make('summary', undefined, `Version ${release.version} · ${formatDate(release.date)}`));
       const body = make('div', 'latest');
-      const link = make('a', undefined, `Download version ${release.version}`);
-      link.href = `https://github.com/${repo}/releases/download/${release.tag}/luto2.apk`;
-      body.append(link);
+      body.append(downloadLink(release, false));
       renderDetails(release, body);
       details.append(body);
       olderEl.append(details);
@@ -81,6 +126,26 @@ async function loadReleases() {
     // The download buttons still work; only the details are missing.
     console.error('Could not load releases.json:', error);
   }
+}
+
+// Browsers without <details name> (before Safari 17.2, Firefox 130) would let
+// several versions stay open; close the others there by hand.
+if (!Object.hasOwn(HTMLDetailsElement.prototype, 'name')) {
+  document.addEventListener(
+    'toggle',
+    (event) => {
+      const opened = event.target;
+      if (!(opened instanceof HTMLDetailsElement) || !opened.open || !opened.hasAttribute('name')) {
+        return;
+      }
+      for (const other of document.querySelectorAll(`details[name="${CSS.escape(opened.getAttribute('name'))}"]`)) {
+        if (other !== opened) {
+          other.open = false;
+        }
+      }
+    },
+    { capture: true }, // toggle doesn't bubble
+  );
 }
 
 // Shows the "Total Downloads" count in the hero. The Pages workflow

@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#B02010">
-  <meta name="description" content="Luto2 is a recipe app for home cooks: keep your recipes, cook step by step, share them, and comment, mention and follow other cooks. Download it for Android.">
+  <meta name="description" content="Luto2 is a recipe app for home cooks: keep your recipes, cook step by step, share them, find recipes by dish or cook, and comment, mention and follow other cooks. Download it for Android.">
   <meta property="og:title" content="Luto2 — Where foodies share what's cooking!">
   <meta property="og:description" content="Keep your recipes, cook step by step, and share the ones you're proud of. Free for Android.">
   <meta property="og:image" content="https://leumanuel12.github.io/luto2-releases/images/icon.png">
@@ -22,6 +22,7 @@
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/ScrollTrigger.min.js" defer></script>
   <script type="module" src="app.js"></script>
+  <script type="module" src="features.js"></script>
   <script type="module" src="gallery.js"></script>
   <script type="module" src="lightbox.js"></script>
   <script type="module" src="to-top.js"></script>
@@ -93,22 +94,22 @@
           <li class="feature">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="feature-icon"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
             <h3>Find something to cook</h3>
-            <p>Search community recipes by name, category, cooking time, servings and meal.</p>
+            <p>Search community recipes by dish name or cook username, then narrow it down by category, cooking time, servings and meal. Type @ and a username to see just that cook’s recipes.</p>
           </li>
           <li class="feature">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="feature-icon"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
             <h3>Save and follow</h3>
-            <p>Double-tap to save the recipes you love, and follow the cooks whose dishes you enjoy. The Following feed brings their newest shared recipes together.</p>
+            <p>Double-tap to save the recipes you love, and follow the cooks whose dishes you enjoy. Their newest shared recipes move to your Following feed, so Community keeps showing cooks you haven’t followed yet.</p>
           </li>
           <li class="feature">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="feature-icon"><path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l.9-4.2A8 8 0 1 1 20 12Z"/></svg>
             <h3>Talk recipes</h3>
-            <p>Comment on shared recipes, up to 500 characters. Type @ to mention a cook, and fix a typo by editing your own comment.</p>
+            <p>Comment on shared recipes, up to 500 characters, and type @ to mention a cook. The ⋮ on each comment lets you edit or delete your own, or report someone else’s.</p>
           </li>
           <li class="feature">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="feature-icon"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2Zm4 4a2 2 0 0 0 4 0"/></svg>
             <h3>Know when cooks react</h3>
-            <p>Get notified about saves, comments, mentions, follows and the reports you send. Long messages expand when tapped; older notices move to an archive.</p>
+            <p>Get notified about saves, comments, mentions, follows and the reports you send, each report with its own ticket number. The bell’s count updates while the app is open, long messages expand when tapped, and older notices move to an archive.</p>
           </li>
           <li class="feature">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="feature-icon"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
@@ -160,12 +161,13 @@
         <div class="spotlight-copy">
           <p class="eyebrow eyebrow-teal">Lutong bahay</p>
           <h2 id="find-title" class="section-title">Find your next favorite</h2>
-          <p>Browse the Community feed or switch to recipes from cooks you follow. Choose a list, a grid or big photo cards, and search for exactly what you’re craving. Short on time? Jump straight to 15-minute recipes.</p>
+          <p>Community shows recipes from cooks you don’t follow yet, so there’s always someone new to discover. Once you follow a cook, their recipes move to your Following feed. Choose a list, a grid or big photo cards. Short on time? Jump straight to 15-minute recipes.</p>
+          <p>Search for exactly what you’re craving by dish or by cook. Type a dish like <em>sinigang</em>, or @ and a username to see every recipe that cook has shared.</p>
           <p>Want a closer look at a dish? Tap the expand button on its photo to see the whole picture full screen, then pinch or double-tap to zoom in.</p>
         </div>
         <div class="spotlight-phones">
           <figure class="phone"><img src="screens/search.jpg" alt="Search for sinigang, showing the selected Sinigang na Baboy card with the photo expand button over its picture" width="600" height="1333" loading="lazy"></figure>
-          <figure class="phone"><img src="screens/grid.jpg" alt="Community recipes with dish photos in a two-column grid" width="600" height="1333" loading="lazy"></figure>
+          <figure class="phone"><img src="screens/search-cook.jpg" alt="Search for @luto2, listing the 12 recipes shared by the cook with that username, led by Japchae" width="600" height="1333" loading="lazy"></figure>
         </div>
       </div>
     </section>
@@ -190,11 +192,11 @@
         <div class="spotlight-copy">
           <p class="eyebrow eyebrow-teal">Comments and notifications</p>
           <h2 id="talk-title" class="section-title">Talk about what’s cooking</h2>
-          <p>Ask a question, share a tip or tell the cook how yours turned out. Type @ to mention someone, and they’ll get a notification. Made a typo? Edit your comment; it’s marked “(edited)”. Tap anywhere on a comment to read all of it and see its options, even if it’s just an emoji.</p>
-          <p>Your inbox also acknowledges reports and sends the moderator’s decision. Tap a long notice to read the full message. Normally you can archive notices; ban notices stay protected while an account is banned.</p>
+          <p>Ask a question, share a tip or tell the cook how yours turned out. Type @ to mention someone, and they’ll get a notification. Tap a long comment to read all of it. The <strong>⋮</strong> in each comment’s corner holds its options: edit or delete your own comment (an edit is marked “(edited)”), delete comments on your recipe, or report someone else’s.</p>
+          <p>The bell keeps count of new notifications while the app is open. Your inbox also acknowledges reports and sends the moderator’s decision, each starting with the report’s ticket number, such as R-1042, so you can tell them apart. Tap a long notice to read the full message. Normally you can archive notices; ban notices stay protected while an account is banned.</p>
         </div>
         <div class="spotlight-phones">
-          <figure class="phone"><img src="screens/comments.jpg" alt="Comments on Sinigang na Baboy, with @mentions in teal and a comment marked (edited)" width="600" height="1333" loading="lazy"></figure>
+          <figure class="phone"><img src="screens/comments.jpg" alt="Comments on Sinigang na Baboy, each with a ⋮ menu button, with @mentions in teal and a comment marked (edited)" width="600" height="1333" loading="lazy"></figure>
           <figure class="phone"><img src="screens/notifications.jpg" alt="Notifications: two comments, a save and a mention on Sinigang na Baboy, and a new follower" width="600" height="1333" loading="lazy"></figure>
         </div>
       </div>
@@ -221,7 +223,7 @@
         <div class="spotlight-copy">
           <p class="eyebrow eyebrow-teal">Community safety</p>
           <h2 id="safety-title" class="section-title">We take serious harm seriously</h2>
-          <p>Report a shared recipe, comment or cook when something breaks the community rules. A moderator reviews reports and sends the reporter an in-app result. A report alone does not establish a violation.</p>
+          <p>Report a shared recipe, comment or cook when something breaks the community rules. Each report gets a ticket number, and a moderator reviews it and sends the reporter an in-app result. A report alone does not establish a violation.</p>
           <p>Serious harmful conduct can lead to an immediate ban, even without an earlier warning. Examples include credible threats, severe harassment or hate, sexual exploitation, scams and deliberately dangerous food or health advice. Repeated confirmed violations can also lead to a ban. Moderators review the context and history; there is no automatic strike threshold.</p>
           <p>A banned cook’s profile, recipes and comments are hidden from the community. They can still sign in to read the reason and submit a petition from their restricted profile or by email. Moderators can lift the ban or confirm permanent account deletion after reviewing a petition.</p>
           <p>Deleting a banned account does not reset the ban. We retain a private fingerprint of its email and refuse a new signup with that same email while the ban is active. This check cannot recognize a different email address; the <a href="privacy.html">Privacy Policy</a> explains what is kept.</p>
@@ -261,6 +263,7 @@
         <li><figure class="phone"><img src="screens/photo.jpg" alt="The Sinigang na Baboy photo shown whole on black in the full-screen photo viewer, with a Close button" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Full-screen photo</span></li>
         <li><figure class="phone"><img src="screens/grid.jpg" alt="Community recipes with dish photos in a two-column grid" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Grid view</span></li>
         <li><figure class="phone"><img src="screens/search.jpg" alt="Search results for sinigang, with the selected card showing the photo expand button" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Search</span></li>
+        <li><figure class="phone"><img src="screens/search-cook.jpg" alt="Search for @luto2, listing the 12 recipes shared by that cook" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Search by cook</span></li>
         <li><figure class="phone"><img src="screens/ingredients.jpg" alt="Start Cooking ingredient checklist for Tomato and Egg Stir-Fry" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Prepare ingredients</span></li>
         <li><figure class="phone"><img src="screens/cook.jpg" alt="Start Cooking: the timer running above the Read step 2 aloud button, with step 1 checked off" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Cook with a timer</span></li>
         <li><figure class="phone"><img src="screens/read-aloud.jpg" alt="Start Cooking scrolled down to steps 2 to 5, with the Read step 2 aloud button pinned below the header" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Steps read aloud</span></li>
@@ -273,7 +276,8 @@
         <li><figure class="phone"><img src="screens/about.jpg" alt="Luto2admin’s full About Me on their public profile" width="600" height="1333" loading="lazy" draggable="false"></figure><span>About Me</span></li>
         <li><figure class="phone"><img src="screens/cook-menu.jpg" alt="Luto2admin’s profile, seen by another cook, with its ⋮ menu open: Report cook, Block user and Cancel" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Report or block</span></li>
         <li><figure class="phone"><img src="screens/block.jpg" alt="The Block Luto2? confirmation on luto2admin’s profile, explaining that you stop seeing each other and that they aren’t told" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Block a user</span></li>
-        <li><figure class="phone"><img src="screens/comments.jpg" alt="Comments on Sinigang na Baboy, with @mentions in teal and a comment marked (edited)" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Comments and mentions</span></li>
+        <li><figure class="phone"><img src="screens/comments.jpg" alt="Comments on Sinigang na Baboy, each with a ⋮ menu button, with @mentions in teal and a comment marked (edited)" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Comments and mentions</span></li>
+        <li><figure class="phone"><img src="screens/comment-menu.jpg" alt="The ⋮ menu on your own comment, open with Edit and Delete" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Comment options</span></li>
         <li><figure class="phone"><img src="screens/notifications.jpg" alt="Notifications: two comments, a save and a mention on Sinigang na Baboy, and a new follower" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Notifications</span></li>
         <li><figure class="phone"><img src="screens/archive.jpg" alt="The Notifications Archive with a 2026 year tab and December 2026 holding 10 notifications" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Notifications archive</span></li>
         <li><figure class="phone"><img src="screens/ban-notice.jpg" alt="Restricted profile of a staging demonstration account with ban notice and petition options" width="600" height="1333" loading="lazy" draggable="false"></figure><span>Ban notice and petition</span></li>
@@ -355,7 +359,8 @@
       </div>
     </section>
 
-    <!-- Support the developer: same message as the app's Settings block. -->
+    <!-- Support the developer. The app's Settings block asks only for ratings and
+         feedback (Google Play payment rules); voluntary tips are offered only here. -->
     <section class="section support-section" id="support" aria-labelledby="support-title">
       <div class="container narrow">
         <div class="support-card">
@@ -385,6 +390,16 @@
   <button type="button" class="to-top" id="to-top" aria-label="Back to top">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
+
+  <!-- One popup for a feature card's or a version's full details; readmore.js fills it. -->
+  <dialog class="detail-dialog" id="detail-dialog" closedby="any" aria-labelledby="detail-title">
+    <form method="dialog">
+      <button type="submit" class="detail-close" aria-label="Close" autofocus>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+    <div class="detail-body"></div>
+  </dialog>
 
   <dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot" tabindex="-1">
     <button type="button" class="lightbox-close" aria-label="Close">
