@@ -64,6 +64,7 @@ if (gsap && ScrollTrigger && allowMotion) {
 
   // Download cards, questions and the support card.
   revealOnScroll('.download .card', { opacity: 0, y: 40 }, 0.12);
+  revealOnScroll('.video-card', { opacity: 0, y: 40 }, 0.12);
   revealOnScroll('#faq details', { opacity: 0, y: 16 }, 0.06);
   revealOnScroll('.support-card', { opacity: 0, scale: 0.94 });
   revealOnScroll('.gallery-arrows .arrow', { opacity: 0, scale: 0.6 }, 0.1);

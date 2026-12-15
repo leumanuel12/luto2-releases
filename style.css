@@ -148,9 +148,10 @@ a {
   margin-right: auto;
 }
 
+/* The gap shrinks on narrower screens so the five links stay on one line. */
 .nav-links {
   display: flex;
-  gap: 2.75rem;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -160,6 +161,7 @@ a {
   color: #FFFFFF;
   text-decoration: none;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .nav-links a:hover {
@@ -168,6 +170,7 @@ a {
 
 .nav-cta {
   padding: 0.5rem 1rem;
+  white-space: nowrap;
   border-radius: var(--radius-control);
   background: var(--yellow);
   color: var(--ink);
@@ -175,7 +178,7 @@ a {
   text-decoration: none;
 }
 
-@media (width < 40rem) {
+@media (width < 48rem) {
   .nav-links {
     display: none;
   }
@@ -1462,19 +1465,27 @@ button.read-more-label:hover {
    blurred page, until the visitor closes it. As wide as the
    page's .container content (--max less its 1.5rem side padding), and never
    taller than the screen: on short screens the width is also capped by the
-   height left for the 16:9 video after the 1rem margins and the title, credit
-   and padding (about 6.25rem, so 9rem with room to spare), plus the side
-   padding. Never scrolls inside: the browser's modal default is overflow:auto. */
+   height left for the video after the 1rem margins and the title, switch,
+   credit and padding (about 9.5rem, so 12rem with room to spare, in
+   --chrome), plus the side padding. --ratio is the video's width / height:
+   16:9 for the intro, 9:16 for the vertical ad, so the ad's popup is a narrow
+   card exactly as wide as its video. The width animates on switching. Never
+   scrolls inside: the browser's modal default is overflow:auto. */
 .video-popup {
+  --ratio: 16 / 9;
+  --chrome: 12rem;
+  --pad: 1rem;
   position: fixed;
   inset: 0;
   z-index: 7;
-  width: min(calc(var(--max) - 3rem), calc(100vw - 3rem), calc((100dvh - 9rem) * 16 / 9 + 2rem));
+  /* The video's width, plus the side padding and the 1px borders. */
+  width: min(calc(var(--max) - 3rem), calc(100vw - 3rem), calc((100dvh - var(--chrome)) * var(--ratio) + 2 * var(--pad) + 2px));
+  transition: width 0.35s ease;
   height: fit-content;
   max-height: none;
   overflow: hidden;
   margin: auto;
-  padding: 1rem;
+  padding: var(--pad);
   border: 1px solid var(--line);
   border-radius: var(--radius-block);
   background: var(--surface);
@@ -1583,13 +1594,71 @@ button.read-more-label:hover {
   outline-offset: 3px;
 }
 
+/* On a very short screen (a phone held sideways) the popup keeps a minimum
+   width for the switch, and the video's height is capped instead, with black
+   bars rather than running off the screen. */
 .video-popup video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  max-height: calc(100dvh - var(--chrome));
+  aspect-ratio: var(--ratio);
+  object-fit: contain;
   border-radius: var(--radius-control);
   background: #000000;
+}
+
+/* The ad's credit takes two lines in its narrow card, hence the extra rem. */
+.video-popup[data-video="ad"] {
+  --ratio: 9 / 16;
+  --chrome: 13rem;
+  min-width: min(16.5rem, calc(100vw - 3rem));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-popup {
+    transition: none;
+  }
+}
+
+/* Two pill buttons in a track, the chosen one in red. */
+.video-popup-switch {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: light-dark(#E7E3DE, #1F1F1F);
+}
+
+.video-popup-switch button {
+  flex: 1 1 0;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.video-popup-switch button:hover {
+  background: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08));
+}
+
+.video-popup-switch button[aria-pressed="true"] {
+  background: var(--red);
+  color: #FFFFFF;
+}
+
+.video-popup-switch button:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
 }
 
 .video-popup-credit {
@@ -1601,17 +1670,90 @@ button.read-more-label:hover {
 
 @media (max-width: 36rem) {
   .video-popup {
-    padding: 0.75rem;
+    --pad: 0.75rem;
   }
 
   .video-popup-title {
     font-size: 1rem;
   }
 
+  .video-popup-switch button {
+    padding-inline: 0.6rem;
+    font-size: 0.875rem;
+  }
+
   .video-popup-sound {
     top: 0.5rem;
     padding: 0.4rem 0.8rem;
     font-size: 0.9rem;
+  }
+}
+
+/* ---------- Videos section ---------- */
+
+/* The intro (16:9) and the ad (9:16) side by side at the same height: the
+   columns are in the ratio of the videos' widths at equal height,
+   16/9 : 9/16 = 16 : 5.0625. Stacked on narrower screens, the vertical ad
+   capped at a phone-like width. */
+.video-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 16fr) minmax(0, 5.0625fr);
+  align-items: start;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.video-card {
+  margin: 0;
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-block);
+  background: #000000;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.25);
+}
+
+.video-card-wide video {
+  aspect-ratio: 16 / 9;
+}
+
+.video-card-tall video {
+  aspect-ratio: 9 / 16;
+}
+
+.video-card figcaption {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1rem;
+}
+
+.video-card figcaption strong {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.video-card figcaption span {
+  color: var(--muted);
+}
+
+.video-card figcaption small {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+@media (width < 52rem) {
+  .video-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .video-card-tall {
+    width: min(100%, 22rem);
+    justify-self: center;
   }
 }
 

@@ -8,15 +8,57 @@
 // tapped or pressed a key on the page; until then it plays muted with a "Tap
 // for sound" button, and the visitor's first click or key press anywhere turns
 // the sound on.
+//
+// Two buttons above the player switch between the intro (16:9) and the
+// vertical lifestyle ad (9:16). Switching starts the chosen video from the
+// beginning with sound (the click is a user gesture), and the popup changes
+// shape through its data-video attribute. "Watch video" replays the one last
+// chosen.
 
 const DELAY_MS = 3000;
 const STORAGE_KEY = 'luto2.introVideoClosed';
+
+const VIDEOS = {
+  intro: {
+    src: 'media/luto2-intro.mp4',
+    width: 1280,
+    height: 720,
+    title: 'Luto2 intro',
+    credit: 'Music: Eleven Music (ElevenLabs)'
+  },
+  ad: {
+    src: 'media/luto2-ad.mp4',
+    width: 1080,
+    height: 1920,
+    title: 'Luto2: home cooking',
+    credit: 'Music: Eleven Music (ElevenLabs). AI-generated scenes; real app screens.'
+  }
+};
 
 const popup = document.getElementById('video-popup');
 const video = popup.querySelector('video');
 const closeButton = popup.querySelector('.video-popup-close');
 const soundButton = popup.querySelector('.video-popup-sound');
+const switchGroup = popup.querySelector('.video-popup-switch');
+const switchButtons = switchGroup.querySelectorAll('button[data-video]');
+const credit = popup.querySelector('.video-popup-credit');
 const watchAgain = document.getElementById('watch-again');
+
+// Loads one of VIDEOS into the player (from the start, not yet playing).
+function choose(name) {
+  const chosen = VIDEOS[name];
+  popup.dataset.video = name;
+  for (const button of switchButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.video === name));
+  }
+  video.pause();
+  video.width = chosen.width;
+  video.height = chosen.height;
+  video.title = chosen.title;
+  video.preload = 'auto';
+  video.src = chosen.src;
+  credit.textContent = chosen.credit;
+}
 
 function wasClosed() {
   try {
@@ -47,6 +89,10 @@ function onGesture(event) {
     return;
   }
   soundOn();
+  // A switch button starts its own video; don't restart the old one first.
+  if (switchGroup.contains(event.target)) {
+    return;
+  }
   if (video.paused) {
     video.play().catch(() => {});
   }
@@ -107,6 +153,17 @@ video.addEventListener('volumechange', () => {
 
 closeButton.addEventListener('click', () => popup.close());
 
+// The click is a user gesture, so the chosen video starts with sound.
+switchGroup.addEventListener('click', event => {
+  const button = event.target.closest('button[data-video]');
+  if (!button || button.dataset.video === popup.dataset.video) {
+    return;
+  }
+  choose(button.dataset.video);
+  soundOn();
+  video.play().catch(() => {});
+});
+
 // Closed by ×, or by Escape (the dialog's own cancel).
 popup.addEventListener('close', () => {
   video.pause();
@@ -126,6 +183,17 @@ watchAgain.addEventListener('click', () => {
   video.play().catch(() => {});
   closeButton.focus();
 });
+
+// Only one video plays at a time: the popup's or one in the Videos section.
+for (const player of document.querySelectorAll('video')) {
+  player.addEventListener('play', () => {
+    for (const other of document.querySelectorAll('video')) {
+      if (other !== player && !other.paused) {
+        other.pause();
+      }
+    }
+  });
+}
 
 if (wasClosed()) {
   watchAgain.hidden = false;

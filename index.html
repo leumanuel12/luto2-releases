@@ -39,6 +39,7 @@
         <li><a href="#features">Features</a></li>
         <li><a href="#community-safety">Community safety</a></li>
         <li><a href="#screens">Screens</a></li>
+        <li><a href="#videos">Videos</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
       <a class="nav-cta" href="#download">Join the test</a>
@@ -315,6 +316,35 @@
       </div>
     </section>
 
+    <!-- Videos: the same two videos as the popup, side by side at the same
+         height (16:9 and 9:16), stacked on phones. Only one plays at a time
+         (intro-video.js). -->
+    <section class="section section-alt" id="videos" aria-labelledby="videos-title">
+      <div class="container">
+        <p class="eyebrow eyebrow-teal">Watch</p>
+        <h2 id="videos-title" class="section-title">See Luto2 in action</h2>
+        <p class="section-lead">Two 30-second videos: a quick tour of what the app does, and Luto2 in the kitchen at home.</p>
+        <div class="video-grid">
+          <figure class="video-card video-card-wide">
+            <video src="media/luto2-intro.mp4" poster="media/intro-poster.jpg" width="1280" height="720" controls playsinline preload="none" title="Luto2 intro"></video>
+            <figcaption>
+              <strong>App intro</strong>
+              <span>Recipes, cooking along step by step, allergens and the community, in one quick tour.</span>
+              <small>Music: Eleven Music (ElevenLabs)</small>
+            </figcaption>
+          </figure>
+          <figure class="video-card video-card-tall">
+            <video src="media/luto2-ad.mp4" poster="media/ad-poster.jpg" width="1080" height="1920" controls playsinline preload="none" title="Luto2: home cooking"></video>
+            <figcaption>
+              <strong>Home cooking</strong>
+              <span>Finding tonight’s ulam, cooking along and sharing Lola’s recipes.</span>
+              <small>Music: Eleven Music (ElevenLabs). AI-generated scenes; real app screens.</small>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ -->
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container narrow">
@@ -422,15 +452,20 @@
     <span>Watch video</span>
   </button>
 
-  <!-- The intro video. intro-video.js opens it a few seconds after the page
-       loads. It is not modal: the page scrolls and works behind it, and it
-       stays until the visitor closes it. -->
-  <dialog class="video-popup" id="video-popup" aria-labelledby="video-popup-title">
+  <!-- The video popup. intro-video.js opens it a few seconds after the page
+       loads with the intro, and stays until the visitor closes it. The two
+       buttons switch between the intro (16:9) and the vertical ad (9:16); the
+       popup changes shape to fit (data-video). -->
+  <dialog class="video-popup" id="video-popup" data-video="intro" aria-labelledby="video-popup-title">
     <div class="video-popup-head">
       <p class="video-popup-title" id="video-popup-title">See Luto2 in 30 seconds</p>
       <button type="button" class="video-popup-close" aria-label="Close video">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       </button>
+    </div>
+    <div class="video-popup-switch" role="group" aria-label="Choose a video">
+      <button type="button" data-video="intro" aria-pressed="true">App intro</button>
+      <button type="button" data-video="ad" aria-pressed="false">Home cooking</button>
     </div>
     <div class="video-popup-player">
       <video src="media/luto2-intro.mp4" width="1280" height="720" controls playsinline preload="none" title="Luto2 intro"></video>
@@ -441,7 +476,8 @@
       </button>
     </div>
     <!-- The music was made with Eleven Music on a paid ElevenLabs plan, whose
-         terms require crediting "Eleven Music". -->
+         terms require crediting "Eleven Music". intro-video.js swaps this line
+         per video: the ad also says its people and scenes are AI-generated. -->
     <p class="video-popup-credit">Music: Eleven Music (ElevenLabs)</p>
   </dialog>
 
