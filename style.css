@@ -1211,7 +1211,7 @@ button.read-more-label:hover {
   text-decoration: underline;
 }
 
-/* Feature cards: four lines of text keep them about square. The title is the
+/* Feature cards: six lines of text, then "… Read More". The title is the
    card's button, and its ::after spreads the click over the whole card. */
 .feature {
   position: relative;
@@ -1219,14 +1219,24 @@ button.read-more-label:hover {
 }
 
 .feature p {
-  --lines: 4;
+  --lines: 6;
 }
 
-/* Square once the grid has two or more columns. A card whose content needs
-   more room still grows (aspect-ratio keeps min-height: auto). */
+/* At least square once the grid has two or more columns: a zero-width float
+   as tall as the card's content box is wide (padding-top: 100%), which with
+   the card's own padding and border makes its height at least its width. A
+   card whose content needs more room grows, and the grid stretches the rest of
+   its row to match, so cards in a row are always the same height. Not
+   aspect-ratio, which stops a grid item from stretching. */
 @media (min-width: 36rem) {
   .feature {
-    aspect-ratio: 1;
+    display: flow-root;
+  }
+
+  .feature::before {
+    content: "";
+    float: left;
+    padding-top: 100%;
   }
 }
 
@@ -1691,13 +1701,13 @@ button.read-more-label:hover {
 
 /* ---------- Videos section ---------- */
 
-/* The intro (16:9) and the ad (9:16) side by side at the same height: the
+/* The ad (9:16) and the intro (16:9) side by side at the same height: the
    columns are in the ratio of the videos' widths at equal height,
-   16/9 : 9/16 = 16 : 5.0625. Stacked on narrower screens, the vertical ad
+   9/16 : 16/9 = 5.0625 : 16. Stacked on narrower screens, the vertical ad
    capped at a phone-like width. */
 .video-grid {
   display: grid;
-  grid-template-columns: minmax(0, 16fr) minmax(0, 5.0625fr);
+  grid-template-columns: minmax(0, 5.0625fr) minmax(0, 16fr);
   align-items: start;
   gap: 1.5rem;
   margin-top: 2.5rem;

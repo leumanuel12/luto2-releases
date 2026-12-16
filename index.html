@@ -316,8 +316,8 @@
       </div>
     </section>
 
-    <!-- Videos: the same two videos as the popup, side by side at the same
-         height (16:9 and 9:16), stacked on phones. Only one plays at a time
+    <!-- Videos: the same two videos as the popup, the ad first, side by side
+         at the same height (9:16 and 16:9), stacked on phones. Only one plays at a time
          (intro-video.js). -->
     <section class="section section-alt" id="videos" aria-labelledby="videos-title">
       <div class="container">
@@ -325,20 +325,20 @@
         <h2 id="videos-title" class="section-title">See Luto2 in action</h2>
         <p class="section-lead">Watch short videos about Luto2 and how it helps you cook at home.</p>
         <div class="video-grid">
-          <figure class="video-card video-card-wide">
-            <video src="media/luto2-intro.mp4" poster="media/intro-poster.jpg" width="1280" height="720" controls playsinline preload="none" title="Luto2 intro"></video>
-            <figcaption>
-              <strong>App intro</strong>
-              <span>Recipes, cooking along step by step, allergens and the community, in one quick tour.</span>
-              <small>Music: Eleven Music (ElevenLabs)</small>
-            </figcaption>
-          </figure>
           <figure class="video-card video-card-tall">
             <video src="media/luto2-ad.mp4" poster="media/ad-poster.jpg" width="1080" height="1920" controls playsinline preload="none" title="Luto2: home cooking"></video>
             <figcaption>
               <strong>Home cooking</strong>
               <span>Finding tonight’s ulam, cooking along and sharing Lola’s recipes.</span>
               <small>Music: Eleven Music (ElevenLabs). AI-generated scenes; real app screens.</small>
+            </figcaption>
+          </figure>
+          <figure class="video-card video-card-wide">
+            <video src="media/luto2-intro.mp4" poster="media/intro-poster.jpg" width="1280" height="720" controls playsinline preload="none" title="Luto2 intro"></video>
+            <figcaption>
+              <strong>App intro</strong>
+              <span>Recipes, cooking along step by step, allergens and the community, in one quick tour.</span>
+              <small>Music: Eleven Music (ElevenLabs)</small>
             </figcaption>
           </figure>
         </div>
@@ -453,10 +453,10 @@
   </button>
 
   <!-- The video popup. intro-video.js opens it a few seconds after the page
-       loads with the intro, and stays until the visitor closes it. The two
-       buttons switch between the intro (16:9) and the vertical ad (9:16); the
+       loads with the ad, and stays until the visitor closes it. The two
+       buttons switch between the vertical ad (9:16) and the intro (16:9); the
        popup changes shape to fit (data-video). -->
-  <dialog class="video-popup" id="video-popup" data-video="intro" aria-labelledby="video-popup-title">
+  <dialog class="video-popup" id="video-popup" data-video="ad" aria-labelledby="video-popup-title">
     <div class="video-popup-head">
       <p class="video-popup-title" id="video-popup-title">See Luto2 in 30 seconds</p>
       <button type="button" class="video-popup-close" aria-label="Close video">
@@ -464,11 +464,11 @@
       </button>
     </div>
     <div class="video-popup-switch" role="group" aria-label="Choose a video">
-      <button type="button" data-video="intro" aria-pressed="true">App intro</button>
-      <button type="button" data-video="ad" aria-pressed="false">Home cooking</button>
+      <button type="button" data-video="ad" aria-pressed="true">Home cooking</button>
+      <button type="button" data-video="intro" aria-pressed="false">App intro</button>
     </div>
     <div class="video-popup-player">
-      <video src="media/luto2-intro.mp4" width="1280" height="720" controls playsinline preload="none" title="Luto2 intro"></video>
+      <video src="media/luto2-ad.mp4" width="1080" height="1920" controls playsinline preload="none" title="Luto2: home cooking"></video>
       <!-- Shown only while the browser makes it play muted (see intro-video.js). -->
       <button type="button" class="video-popup-sound" hidden>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -478,7 +478,7 @@
     <!-- The music was made with Eleven Music on a paid ElevenLabs plan, whose
          terms require crediting "Eleven Music". intro-video.js swaps this line
          per video: the ad also says its people and scenes are AI-generated. -->
-    <p class="video-popup-credit">Music: Eleven Music (ElevenLabs)</p>
+    <p class="video-popup-credit">Music: Eleven Music (ElevenLabs). AI-generated scenes; real app screens.</p>
   </dialog>
 
   <dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot" tabindex="-1">

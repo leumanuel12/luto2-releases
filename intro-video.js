@@ -9,8 +9,8 @@
 // for sound" button, and the visitor's first click or key press anywhere turns
 // the sound on.
 //
-// Two buttons above the player switch between the intro (16:9) and the
-// vertical lifestyle ad (9:16). Switching starts the chosen video from the
+// Two buttons above the player switch between the vertical lifestyle ad
+// (9:16, shown first) and the intro (16:9). Switching starts the chosen video from the
 // beginning with sound (the click is a user gesture), and the popup changes
 // shape through its data-video attribute. "Watch video" replays the one last
 // chosen.
@@ -19,19 +19,19 @@ const DELAY_MS = 3000;
 const STORAGE_KEY = 'luto2.introVideoClosed';
 
 const VIDEOS = {
-  intro: {
-    src: 'media/luto2-intro.mp4',
-    width: 1280,
-    height: 720,
-    title: 'Luto2 intro',
-    credit: 'Music: Eleven Music (ElevenLabs)'
-  },
   ad: {
     src: 'media/luto2-ad.mp4',
     width: 1080,
     height: 1920,
     title: 'Luto2: home cooking',
     credit: 'Music: Eleven Music (ElevenLabs). AI-generated scenes; real app screens.'
+  },
+  intro: {
+    src: 'media/luto2-intro.mp4',
+    width: 1280,
+    height: 720,
+    title: 'Luto2 intro',
+    credit: 'Music: Eleven Music (ElevenLabs)'
   }
 };
 
